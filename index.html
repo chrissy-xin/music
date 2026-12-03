@@ -1,296 +1,278 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHRISSY XIN</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHRISSY XIN</title>
 
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-body {
-  background: #080808;
-  color: #bcbcbc;
-  font-family: Arial, Helvetica, sans-serif;
-}
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-header {
-  height: 76px;
-  padding: 0 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #191919;
-  position: relative;
-  z-index: 10;
-}
+    body {
+      min-height: 100vh;
+      background: #080808;
+      color: #bcbcbc;
+      font-family: "DM Sans", Arial, sans-serif;
+    }
 
-.logo {
-  color: #bdbdbd;
-  text-decoration: none;
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: 4px;
-}
+    header {
+      height: 76px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #1d1d1d;
+      position: relative;
+      z-index: 10;
+    }
 
-.menu-button {
-  width: 36px;
-  height: 36px;
-  background: none;
-  border: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 7px;
-  cursor: pointer;
-}
+    .logo {
+      color: #b5b5b5;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-decoration: none;
+    }
 
-.menu-button span {
-  width: 25px;
-  height: 1px;
-  background: #aaa;
-  transition: 0.3s;
-}
+    .menu-button {
+      width: 30px;
+      height: 30px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 6px;
+    }
 
-.menu-button span:last-child {
-  width: 18px;
-}
+    .menu-button span {
+      display: block;
+      height: 1px;
+      background: #999;
+      transition: width 0.3s ease;
+    }
 
-.menu-button:hover span:last-child {
-  width: 25px;
-}
+    .menu-button span:first-child {
+      width: 25px;
+    }
 
-/* HOMEPAGE */
+    .menu-button span:last-child {
+      width: 17px;
+    }
 
-main {
-  min-height: calc(100vh - 76px);
-  padding: 30px 7% 40px;
-}
+    .menu-button:hover span:last-child {
+      width: 25px;
+    }
 
-.release {
-  max-width: 700px;
-  text-align: left;
-}
+    main {
+      min-height: calc(100vh - 76px);
+      padding: 37px 7% 50px;
+    }
 
-.release h1 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(48px, 6vw, 72px);
-  font-weight: 400;
-  letter-spacing: -2px;
-  color: #bcbcbc;
-  margin-bottom: 17px;
-}
+    .release h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(62px, 7vw, 88px);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -2px;
+      color: #b4b4b4;
+      margin-bottom: 21px;
+    }
 
-.status {
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: #686868;
-  margin-bottom: 17px;
-}
+    .status {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      color: #a2a2a2;
+      margin-bottom: 23px;
+    }
 
-.date,
-.time {
-  font-size: 11px;
-  letter-spacing: 2.5px;
-  color: #858585;
-  margin-bottom: 9px;
-}
+    .date,
+    .time {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 2.7px;
+      line-height: 1.7;
+      color: #b0b0b0;
+    }
 
-.discover {
-  display: inline-block;
-  margin-top: 13px;
-  padding: 12px 22px;
-  border: 1px solid #383838;
-  color: #a5a5a5;
-  text-decoration: none;
-  font-size: 9px;
-  letter-spacing: 2.5px;
-  transition: 0.3s ease;
-}
+    .discover {
+      display: inline-block;
+      margin-top: 23px;
+      padding: 15px 27px;
+      border: 1px solid #555;
+      color: #c0c0c0;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
 
-.discover:hover {
-  background: #252525;
-  color: #eee;
-  border-color: #555;
-}
+    .discover:hover {
+      background: #bdbdbd;
+      color: #080808;
+      border-color: #bdbdbd;
+    }
 
-/* NAVIGATION */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 20;
+    }
 
-.overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.75);
-  opacity: 0;
-  visibility: hidden;
-  transition: .3s;
-  z-index: 20;
-}
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
 
-.overlay.active {
-  opacity: 1;
-  visibility: visible;
-}
+    .nav-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(360px, 85%);
+      height: 100vh;
+      padding: 35px 38px;
+      background: #101010;
+      border-left: 1px solid #292929;
+      transform: translateX(100%);
+      transition: transform 0.35s ease;
+      z-index: 30;
+    }
 
-.side-panel {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: min(420px, 88%);
-  height: 100vh;
-  background: #101010;
-  border-left: 1px solid #252525;
-  padding: 30px 35px;
-  transform: translateX(100%);
-  transition: transform .35s ease;
-  z-index: 30;
-  overflow-y: auto;
-}
+    .nav-panel.active {
+      transform: translateX(0);
+    }
 
-.side-panel.active {
-  transform: translateX(0);
-}
+    .close-button {
+      display: block;
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: #aaa;
+      font-size: 25px;
+      font-weight: 200;
+      cursor: pointer;
+    }
 
-.panel-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 45px;
-}
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      margin-top: 75px;
+    }
 
-.panel-title {
-  font-size: 11px;
-  letter-spacing: 4px;
-  color: #777;
-}
+    nav a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      transition: color 0.2s ease;
+    }
 
-.close-button {
-  background: none;
-  border: none;
-  color: #aaa;
-  font-size: 26px;
-  cursor: pointer;
-}
+    nav a:hover {
+      color: #fff;
+    }
 
-.nav-list {
-  list-style: none;
-}
+    @media (max-width: 600px) {
+      header {
+        height: 68px;
+      }
 
-.nav-list > li {
-  border-bottom: 1px solid #252525;
-  padding: 16px 0;
-}
+      main {
+        min-height: calc(100vh - 68px);
+        padding-top: 42px;
+      }
 
-.nav-link {
-  color: #aaa;
-  text-decoration: none;
-  font-size: 12px;
-  letter-spacing: 3px;
-  display: block;
-  transition: color .2s;
-}
-
-.nav-link:hover {
-  color: #eee;
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-  header {
-    height: 68px;
-    padding: 0 6%;
-  }
-
-  main {
-    min-height: calc(100vh - 68px);
-    padding: 28px 6% 35px;
-  }
-
-  .release h1 {
-    font-size: 52px;
-  }
-
-  .side-panel {
-    padding: 27px 25px;
-  }
-}
-</style>
+      .release h1 {
+        font-size: clamp(54px, 12vw, 72px);
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <a href="index.html" class="logo">CHRISSY XIN</a>
+  <header>
+    <a href="index.html" class="logo">CHRISSY XIN</a>
 
-  <button class="menu-button" id="menuButton" aria-label="Open navigation">
-    <span></span>
-    <span></span>
-  </button>
-</header>
-
-<main>
-  <section class="release">
-    <h1>Maybe Us</h1>
-    <p class="status">OUT NOW</p>
-    <p class="date">12 DECEMBER 2026</p>
-    <p class="time">MIDNIGHT JST</p>
-
-    <a
-      class="discover"
-      href="https://soundcloud.com/chrisxy_xin/maybe_us"
-      target="_blank"
-      rel="noopener noreferrer"
-    >DISCOVER RELEASE</a>
-  </section>
-</main>
-
-<div class="overlay" id="overlay"></div>
-
-<nav class="side-panel" id="sidePanel" aria-label="Main navigation">
-  <div class="panel-top">
-    <span class="panel-title">NAVIGATION</span>
-    <button class="close-button" id="closeButton" aria-label="Close navigation">
-      &times;
+    <button class="menu-button" id="menuButton" aria-label="Open navigation">
+      <span></span>
+      <span></span>
     </button>
-  </div>
+  </header>
 
-  <ul class="nav-list">
-    <li><a class="nav-link" href="artist.html">ARTIST</a></li>
-    <li><a class="nav-link" href="music.html">MUSIC</a></li>
-    <li><a class="nav-link" href="news.html">NEWS</a></li>
-    <li><a class="nav-link" href="contact.html">CONTACT</a></li>
-  </ul>
-</nav>
+  <main>
+    <div class="release">
+      <h1>MAYBE US</h1>
 
-<script>
-const menuButton = document.getElementById("menuButton");
-const closeButton = document.getElementById("closeButton");
-const overlay = document.getElementById("overlay");
-const sidePanel = document.getElementById("sidePanel");
+      <p class="status">OUT NOW</p>
 
-function openMenu() {
-  sidePanel.classList.add("active");
-  overlay.classList.add("active");
-}
+      <p class="date">12 DECEMBER 2026</p>
+      <p class="time">MIDNIGHT JST</p>
 
-function closeMenu() {
-  sidePanel.classList.remove("active");
-  overlay.classList.remove("active");
-}
+      <a
+        class="discover"
+        href="https://soundcloud.com/chrisxy_xin/maybe_us"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        DISCOVER RELEASE
+      </a>
+    </div>
+  </main>
 
-menuButton.addEventListener("click", openMenu);
-closeButton.addEventListener("click", closeMenu);
-overlay.addEventListener("click", closeMenu);
+  <div class="overlay" id="overlay"></div>
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeMenu();
-});
-</script>
+  <aside class="nav-panel" id="navPanel">
+    <button class="close-button" id="closeButton" aria-label="Close navigation">
+      ×
+    </button>
+
+    <nav>
+      <a href="artist.html">ARTIST</a>
+      <a href="music.html">MUSIC</a>
+      <a href="news.html">NEWS</a>
+      <a href="contact.html">CONTACT</a>
+    </nav>
+  </aside>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const closeButton = document.getElementById("closeButton");
+    const navPanel = document.getElementById("navPanel");
+    const overlay = document.getElementById("overlay");
+
+    function openMenu() {
+      navPanel.classList.add("active");
+      overlay.classList.add("active");
+    }
+
+    function closeMenu() {
+      navPanel.classList.remove("active");
+      overlay.classList.remove("active");
+    }
+
+    menuButton.addEventListener("click", openMenu);
+    closeButton.addEventListener("click", closeMenu);
+    overlay.addEventListener("click", closeMenu);
+  </script>
 
 </body>
 </html>
