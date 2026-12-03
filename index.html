@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHRISSY XIN</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: #bcbcbc;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #191919;
+  position: relative;
+  z-index: 10;
+}
+
+.logo {
+  color: #bdbdbd;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.menu-button {
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.menu-button span {
+  width: 25px;
+  height: 1px;
+  background: #aaa;
+  transition: 0.3s;
+}
+
+.menu-button span:last-child {
+  width: 18px;
+}
+
+.menu-button:hover span:last-child {
+  width: 25px;
+}
+
+/* HOMEPAGE */
+
+main {
+  min-height: calc(100vh - 76px);
+  padding: 30px 7% 40px;
+}
+
+.release {
+  max-width: 700px;
+  text-align: left;
+}
+
+.release h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(48px, 6vw, 72px);
+  font-weight: 400;
+  letter-spacing: -2px;
+  color: #bcbcbc;
+  margin-bottom: 17px;
+}
+
+.status {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #686868;
+  margin-bottom: 17px;
+}
+
+.date,
+.time {
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  color: #858585;
+  margin-bottom: 9px;
+}
+
+.discover {
+  display: inline-block;
+  margin-top: 13px;
+  padding: 12px 22px;
+  border: 1px solid #383838;
+  color: #a5a5a5;
+  text-decoration: none;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  transition: 0.3s ease;
+}
+
+.discover:hover {
+  background: #252525;
+  color: #eee;
+  border-color: #555;
+}
+
+/* NAVIGATION */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.75);
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s;
+  z-index: 20;
+}
+
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.side-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(420px, 88%);
+  height: 100vh;
+  background: #101010;
+  border-left: 1px solid #252525;
+  padding: 30px 35px;
+  transform: translateX(100%);
+  transition: transform .35s ease;
+  z-index: 30;
+  overflow-y: auto;
+}
+
+.side-panel.active {
+  transform: translateX(0);
+}
+
+.panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 45px;
+}
+
+.panel-title {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #777;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.nav-list {
+  list-style: none;
+}
+
+.nav-list > li {
+  border-bottom: 1px solid #252525;
+  padding: 16px 0;
+}
+
+.nav-link {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 3px;
+  display: block;
+  transition: color .2s;
+}
+
+.nav-link:hover {
+  color: #eee;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  header {
+    height: 68px;
+    padding: 0 6%;
+  }
+
+  main {
+    min-height: calc(100vh - 68px);
+    padding: 28px 6% 35px;
+  }
+
+  .release h1 {
+    font-size: 52px;
+  }
+
+  .side-panel {
+    padding: 27px 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">CHRISSY XIN</a>
+
+  <button class="menu-button" id="menuButton" aria-label="Open navigation">
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<main>
+  <section class="release">
+    <h1>Maybe Us</h1>
+    <p class="status">OUT NOW</p>
+    <p class="date">12 DECEMBER 2026</p>
+    <p class="time">MIDNIGHT JST</p>
+
+    <a
+      class="discover"
+      href="https://soundcloud.com/chrisxy_xin/maybe_us"
+      target="_blank"
+      rel="noopener noreferrer"
+    >DISCOVER RELEASE</a>
+  </section>
+</main>
+
+<div class="overlay" id="overlay"></div>
+
+<nav class="side-panel" id="sidePanel" aria-label="Main navigation">
+  <div class="panel-top">
+    <span class="panel-title">NAVIGATION</span>
+    <button class="close-button" id="closeButton" aria-label="Close navigation">
+      &times;
+    </button>
+  </div>
+
+  <ul class="nav-list">
+    <li><a class="nav-link" href="artist.html">ARTIST</a></li>
+    <li><a class="nav-link" href="music.html">MUSIC</a></li>
+    <li><a class="nav-link" href="news.html">NEWS</a></li>
+    <li><a class="nav-link" href="contact.html">CONTACT</a></li>
+  </ul>
+</nav>
+
+<script>
+const menuButton = document.getElementById("menuButton");
+const closeButton = document.getElementById("closeButton");
+const overlay = document.getElementById("overlay");
+const sidePanel = document.getElementById("sidePanel");
+
+function openMenu() {
+  sidePanel.classList.add("active");
+  overlay.classList.add("active");
+}
+
+function closeMenu() {
+  sidePanel.classList.remove("active");
+  overlay.classList.remove("active");
+}
+
+menuButton.addEventListener("click", openMenu);
+closeButton.addEventListener("click", closeMenu);
+overlay.addEventListener("click", closeMenu);
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeMenu();
+});
+</script>
+
+</body>
+</html>
