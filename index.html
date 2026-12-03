@@ -37,9 +37,9 @@
 
     .logo {
       color: #b5b5b5;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
-      letter-spacing: 5px;
+      letter-spacing: 4px;
       text-decoration: none;
     }
 
@@ -64,7 +64,7 @@
     }
 
     .menu-button span:first-child {
-      width: 25px;
+      width: 24px;
     }
 
     .menu-button span:last-child {
@@ -72,39 +72,43 @@
     }
 
     .menu-button:hover span:last-child {
-      width: 25px;
+      width: 24px;
     }
 
     main {
       min-height: calc(100vh - 76px);
-      padding: 37px 7% 50px;
+      padding: 48px 7% 60px;
+    }
+
+    .release {
+      max-width: 520px;
     }
 
     .release h1 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(48px, 5vw, 64px);
+      font-size: clamp(52px, 5.2vw, 66px);
       font-weight: 400;
-      line-height: 1;
-      letter-spacing: -1.5px;
-      color: #b4b4b4;
-      margin-bottom: 21px;
+      line-height: 1.08;
+      letter-spacing: -1.2px;
+      color: #bcbcbc;
+      margin-bottom: 25px;
     }
 
     .status {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 500;
-      letter-spacing: 4px;
-      color: #a2a2a2;
-      margin-bottom: 23px;
+      letter-spacing: 3.5px;
+      color: #aaa;
+      margin-bottom: 20px;
     }
 
     .date,
     .time {
       font-size: 13px;
       font-weight: 400;
-      letter-spacing: 2.7px;
-      line-height: 1.7;
-      color: #b0b0b0;
+      letter-spacing: 2.2px;
+      line-height: 1.9;
+      color: #b5b5b5;
     }
 
     .discover {
@@ -113,17 +117,21 @@
       padding: 15px 27px;
       border: 1px solid #555;
       color: #c0c0c0;
+      background: transparent;
       text-decoration: none;
       font-size: 11px;
       font-weight: 500;
       letter-spacing: 2.5px;
-      transition: background 0.3s ease, color 0.3s ease;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .discover:hover {
-      background: #bdbdbd;
-      color: #080808;
-      border-color: #bdbdbd;
+      background: transparent;
+      color: #c0c0c0;
+      border-color: #d0d0d0;
+      box-shadow:
+        0 0 5px rgba(220, 220, 220, 0.35),
+        0 0 12px rgba(220, 220, 220, 0.18);
     }
 
     .overlay {
@@ -197,7 +205,25 @@
 
       main {
         min-height: calc(100vh - 68px);
-        padding-top: 42px;
+        padding: 42px 7% 50px;
+      }
+
+      .release h1 {
+        font-size: clamp(46px, 9vw, 56px);
+      }
+
+      .status {
+        font-size: 11px;
+      }
+
+      .date,
+      .time {
+        font-size: 12px;
+      }
+
+      .discover {
+        padding: 14px 23px;
+        font-size: 10px;
       }
     }
   </style>
