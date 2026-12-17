@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -203,7 +202,7 @@ section {
   isolation: isolate;
 }
 
-/* VISIBLE DIAMOND DETAILS */
+/* DIAMOND DETAILS */
 
 section::before {
   content: "";
@@ -568,26 +567,25 @@ p {
   grid-template-columns: 70px 1fr 40px;
   align-items: center;
   gap: 25px;
-  padding: 30px 8px;
-  border-bottom: 1px solid #999;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(180,180,180,.4);
   transition: .25s ease;
 }
 
 .discover-item:hover {
-  padding-left: 18px;
-  background: rgba(255,255,255,.035);
+  padding-left: 12px;
+  background: rgba(255,255,255,.025);
 }
 
 .discover-index {
-  color: #999;
+  color: #888;
   font-family: var(--mono-font);
   font-size: 11px;
   letter-spacing: 2px;
 }
 
 .discover-item h3 {
-  font-size: 35px;
-  margin-bottom: 7px;
+  margin-bottom: 5px;
 }
 
 .discover-item p {
@@ -595,8 +593,8 @@ p {
 }
 
 .discover-arrow {
-  color: #ddd;
   font-size: 22px;
+  color: #ccc;
   text-align: right;
 }
 
@@ -604,31 +602,29 @@ p {
 
 #news {
   background:
-    radial-gradient(ellipse at 80% 70%, rgba(170,170,170,.13), transparent 40%),
-    repeating-linear-gradient(145deg, #090909 0, #090909 110px, #111 111px, #090909 113px);
+    radial-gradient(ellipse at 85% 80%, rgba(170,170,170,.1), transparent 35%),
+    linear-gradient(135deg, #090909, #121212);
 }
 
 .news-card {
   display: grid;
   grid-template-columns: 150px 1fr;
   gap: 35px;
-  align-items: start;
-  padding: 35px 0;
-  margin-top: 35px;
-  border-top: 1px solid #999;
-  border-bottom: 1px solid #999;
+  margin-top: 50px;
+  padding: 35px;
+  border: 1px solid rgba(190,190,190,.55);
+  background: linear-gradient(120deg, rgba(255,255,255,.045), transparent);
 }
 
 .news-date {
   color: #999;
   font-family: var(--mono-font);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 2px;
 }
 
 .news-card h3 {
-  font-size: 36px;
-  margin-bottom: 15px;
+  margin-bottom: 12px;
 }
 
 /* OFFICIAL INFORMATION */
@@ -636,48 +632,52 @@ p {
 #official {
   min-height: auto;
   background:
-    radial-gradient(ellipse at 10% 90%, rgba(170,170,170,.13), transparent 40%),
-    linear-gradient(140deg, #090909, #111 60%, #090909);
+    radial-gradient(ellipse at 10% 15%, rgba(180,180,180,.1), transparent 36%),
+    linear-gradient(135deg, #090909, #121212);
 }
 
 .official-panel {
-  margin-top: 45px;
-  border: 1px solid #aaa;
-  background: rgba(255,255,255,.025);
+  border: 1px solid rgba(210,210,210,.65);
+  background: linear-gradient(135deg, rgba(255,255,255,.055), rgba(255,255,255,.01));
+  padding: 42px;
   position: relative;
 }
 
 .official-panel::before {
   content: "";
   position: absolute;
-  inset: 10px;
-  border: 1px solid rgba(210,210,210,.2);
+  inset: 12px;
+  border: 1px solid rgba(190,190,190,.2);
   pointer-events: none;
 }
 
 .official-block {
   position: relative;
-  padding: 38px;
   z-index: 1;
-}
-
-.official-heading {
-  font-size: 43px;
-  margin: 14px 0 18px;
 }
 
 .official-number {
   color: #aaa;
   font-family: var(--mono-font);
   font-size: 10px;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.official-heading {
+  font-size: clamp(38px, 5vw, 58px);
+  margin-bottom: 18px;
+}
+
+.official-block p {
+  max-width: 650px;
 }
 
 .notice-link {
   display: inline-block;
   margin-top: 25px;
-  padding: 11px 17px;
-  border: 1px solid #aaa;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #bbb;
   font-family: var(--mono-font);
   font-size: 10px;
   letter-spacing: 2px;
@@ -685,66 +685,65 @@ p {
 }
 
 .notice-link:hover {
-  background: #ddd;
-  color: #080808;
+  color: #fff;
+  border-color: #fff;
 }
 
 .official-divider {
   height: 1px;
-  background: #999;
-  margin: 0 38px;
+  margin: 45px 0;
+  background: linear-gradient(90deg, #aaa, rgba(170,170,170,.1));
 }
 
 .connect-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 35px;
   margin-top: 28px;
 }
 
 .connect-links a {
-  min-width: 175px;
-  padding: 13px 17px;
-  border: 1px solid #999;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #aaa;
   color: #ddd;
   font-family: var(--mono-font);
   font-size: 10px;
-  letter-spacing: 1.5px;
+  letter-spacing: 2px;
   transition: .25s ease;
 }
 
 .connect-links a:hover {
-  background: #ddd;
-  color: #080808;
+  color: #fff;
+  border-color: #fff;
 }
 
 /* FOOTER */
 
 footer {
+  width: calc(100% - 245px);
+  padding: 55px 9%;
+  background: #070707;
+  border-top: 1px solid rgba(180,180,180,.35);
+  text-align: center;
   position: relative;
   z-index: 1;
-  width: calc(100% - 245px);
-  padding: 35px 9%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  background: #080808;
-  border-top: 1px solid #999;
-}
-
-footer p {
-  font-family: var(--mono-font);
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  color: #888;
 }
 
 .footer-name {
-  color: #ccc;
+  color: #ddd;
   font-family: var(--heading-font);
-  font-size: 23px;
   font-style: italic;
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+footer p {
+  max-width: none;
+  color: #777;
+  font-family: var(--mono-font);
+  font-size: 9px;
+  letter-spacing: 2px;
+  line-height: 2.2;
 }
 
 /* RESPONSIVE */
@@ -762,25 +761,17 @@ footer p {
   section {
     padding: 100px 7%;
   }
-
-  .about-layout {
-    gap: 35px;
-  }
 }
 
 @media (max-width: 760px) {
   .sidebar {
-    width: min(300px, 85vw);
+    width: 270px;
     transform: translateX(100%);
-    padding: 90px 30px 35px;
+    padding: 85px 30px 35px;
   }
 
   .sidebar.open {
     transform: translateX(0);
-  }
-
-  .menu-toggle {
-    display: block;
   }
 
   main,
@@ -788,37 +779,21 @@ footer p {
     width: 100%;
   }
 
+  .menu-toggle {
+    display: block;
+  }
+
   section {
-    padding: 105px 7%;
-  }
-
-  section::before {
-    width: 110px;
-    height: 110px;
-    top: 35px;
-    right: -35px;
-  }
-
-  .section-inner::before {
-    width: 40px;
-    height: 40px;
-    right: 0;
+    padding: 100px 7%;
+    min-height: auto;
   }
 
   #home {
-    min-height: 100svh;
-  }
-
-  #home::before {
-    width: 190px;
-    height: 190px;
-    right: -45px;
-    top: 20%;
+    min-height: 100vh;
   }
 
   .hero-title {
     font-size: clamp(65px, 16vw, 105px);
-    letter-spacing: -2px;
   }
 
   .hero-bottom {
@@ -829,64 +804,177 @@ footer p {
 
   .about-layout {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 35px;
   }
 
   .release-card {
-    padding: 25px 18px;
+    padding: 28px 22px;
   }
 
   .release-top {
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .discover-item {
-    grid-template-columns: 35px 1fr 20px;
-    gap: 12px;
-  }
-
-  .discover-item h3 {
-    font-size: 29px;
+    font-size: 9px;
   }
 
   .news-card {
     grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 25px;
+  }
+
+  .official-panel {
+    padding: 30px 22px;
+  }
+
+  .discover-item {
+    grid-template-columns: 35px 1fr 25px;
     gap: 15px;
-  }
-
-  .official-block {
-    padding: 27px 22px;
-  }
-
-  .official-divider {
-    margin: 0 22px;
   }
 
   .connect-links {
     flex-direction: column;
-  }
-
-  .connect-links a {
-    width: 100%;
+    align-items: flex-start;
+    gap: 20px;
   }
 
   footer {
-    padding: 30px 7%;
-    flex-direction: column;
-    align-items: flex-start;
+    padding: 45px 7%;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* VISIBLE DIAMOND GRAPHICS */
+
+section::before {
+  z-index: 1;
+  border-color: rgba(220,220,220,.72);
+  box-shadow:
+    0 0 0 10px rgba(190,190,190,.045),
+    0 0 0 20px rgba(190,190,190,.025);
+}
+
+section::after {
+  z-index: 1;
+}
+
+.section-inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* Complete diamond */
+.section-inner::before {
+  top: 28px;
+  right: 8px;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(220,220,220,.62);
+  transform: rotate(45deg);
+  z-index: 1;
+  box-shadow: 0 0 0 9px rgba(190,190,190,.045);
+}
+
+/* Smaller outlined diamond */
+.section-inner::after {
+  content: "";
+  position: absolute;
+  top: 95px;
+  right: 35px;
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(220,220,220,.48);
+  transform: rotate(45deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Hero diamond */
+#home::before {
+  width: 310px;
+  height: 310px;
+  top: 20%;
+  right: 12%;
+  border: 1px solid rgba(230,230,230,.78);
+  box-shadow:
+    0 0 0 20px rgba(190,190,190,.075),
+    0 0 0 42px rgba(190,190,190,.045),
+    0 0 32px rgba(220,220,220,.12);
+}
+
+/* Release-card diamond */
+.release-card::after {
+  border: 1px solid rgba(220,220,220,.55);
+  box-shadow: 0 0 0 12px rgba(190,190,190,.045);
+  transform: rotate(45deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.release-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Section-specific diamond placement */
+#about::before {
+  top: 75px;
+  right: 9%;
+  width: 145px;
+  height: 145px;
+}
+
+#music::before {
+  top: 12%;
+  right: 5%;
+  width: 220px;
+  height: 220px;
+}
+
+#discover::before {
+  top: 12%;
+  right: -50px;
+  width: 250px;
+  height: 250px;
+}
+
+#news::before {
+  top: 65px;
+  right: 8%;
+  width: 165px;
+  height: 165px;
+}
+
+#official::before {
+  top: 50px;
+  right: 8%;
+  width: 190px;
+  height: 190px;
+}
+
+@media (max-width: 760px) {
+  section::before {
+    width: 110px;
+    height: 110px;
+    top: 35px;
+    right: -35px;
   }
 
-  *,
-  *::before,
-  *::after {
-    transition-duration: .01ms !important;
+  #home::before {
+    width: 190px;
+    height: 190px;
+    right: -45px;
+    top: 20%;
+  }
+
+  .section-inner::before {
+    width: 35px;
+    height: 35px;
+    right: 8px;
+  }
+
+  .section-inner::after {
+    top: 80px;
+    right: 25px;
+    width: 16px;
+    height: 16px;
   }
 }
 </style>
@@ -923,7 +1011,6 @@ footer p {
 
 <main>
 
-  <!-- HOME -->
   <section id="home">
     <div class="section-inner hero-content">
       <div class="hero-index">INDEPENDENT ARTIST & PRODUCER</div>
@@ -943,7 +1030,6 @@ footer p {
     </div>
   </section>
 
-  <!-- ABOUT -->
   <section id="about">
     <div class="section-inner">
       <div class="section-label">02 — THE ARTIST</div>
@@ -973,7 +1059,6 @@ footer p {
     </div>
   </section>
 
-  <!-- MUSIC -->
   <section id="music">
     <div class="section-inner">
       <div class="section-label">03 — MUSIC</div>
@@ -1016,7 +1101,6 @@ footer p {
     </div>
   </section>
 
-  <!-- DISCOVER -->
   <section id="discover">
     <div class="section-inner">
       <div class="section-label">04 — EXPLORE</div>
@@ -1057,7 +1141,6 @@ footer p {
     </div>
   </section>
 
-  <!-- NEWS -->
   <section id="news">
     <div class="section-inner">
       <div class="section-label">05 — UPDATES</div>
@@ -1086,7 +1169,6 @@ footer p {
     </div>
   </section>
 
-  <!-- OFFICIAL INFORMATION -->
   <section id="official">
     <div class="section-inner">
       <div class="section-label">06 — IMPORTANT INFORMATION</div>
