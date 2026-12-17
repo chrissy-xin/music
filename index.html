@@ -59,22 +59,19 @@ button {
   color: #080808;
 }
 
-/* GLOBAL BACKGROUND */
-
 .site-background {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   opacity: .75;
-  background:
-    repeating-linear-gradient(
-      135deg,
-      transparent 0,
-      transparent 75px,
-      rgba(190,190,190,.055) 76px,
-      transparent 78px
-    );
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent 75px,
+    rgba(190,190,190,.055) 76px,
+    transparent 78px
+  );
 }
 
 .site-background::after {
@@ -202,8 +199,6 @@ section {
   isolation: isolate;
 }
 
-/* DIAMOND DETAILS */
-
 section::before {
   content: "";
   position: absolute;
@@ -225,12 +220,7 @@ section::after {
   bottom: 0;
   width: 65%;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(220,220,220,.65),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, rgba(220,220,220,.65), transparent);
   pointer-events: none;
   z-index: 0;
 }
@@ -491,6 +481,16 @@ p {
   color: #aaa;
 }
 
+/* MAYBE US FONT — CONSISTENT EVERYWHERE */
+
+.maybe-us-font,
+.release-title,
+.news-card h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
 .release-title {
   font-size: clamp(55px, 8vw, 100px);
   margin-bottom: 15px;
@@ -539,13 +539,7 @@ p {
 #discover {
   min-height: auto;
   background:
-    repeating-linear-gradient(
-      0deg,
-      #0b0b0b 0,
-      #0b0b0b 75px,
-      #141414 76px,
-      #0b0b0b 78px
-    ),
+    repeating-linear-gradient(0deg, #0b0b0b 0, #0b0b0b 75px, #141414 76px, #0b0b0b 78px),
     linear-gradient(135deg, #090909, #141414);
 }
 
@@ -860,7 +854,6 @@ section::after {
   z-index: 2;
 }
 
-/* Complete diamond */
 .section-inner::before {
   top: 28px;
   right: 8px;
@@ -872,7 +865,6 @@ section::after {
   box-shadow: 0 0 0 9px rgba(190,190,190,.045);
 }
 
-/* Smaller outlined diamond */
 .section-inner::after {
   content: "";
   position: absolute;
@@ -886,7 +878,6 @@ section::after {
   z-index: 1;
 }
 
-/* Hero diamond */
 #home::before {
   width: 310px;
   height: 310px;
@@ -899,7 +890,6 @@ section::after {
     0 0 32px rgba(220,220,220,.12);
 }
 
-/* Release-card diamond */
 .release-card::after {
   border: 1px solid rgba(220,220,220,.55);
   box-shadow: 0 0 0 12px rgba(190,190,190,.045);
@@ -913,7 +903,6 @@ section::after {
   z-index: 1;
 }
 
-/* Section-specific diamond placement */
 #about::before {
   top: 75px;
   right: 9%;
@@ -1074,7 +1063,7 @@ section::after {
           <span>OUT NOW</span>
         </div>
 
-        <h3 class="release-title">Maybe Us</h3>
+        <h3 class="release-title maybe-us-font">Maybe Us</h3>
 
         <div class="release-meta">
           <span>12 DECEMBER 2026</span>
@@ -1151,7 +1140,7 @@ section::after {
         <div class="news-date">12.12.2026</div>
 
         <div>
-          <h3>Maybe Us — Out Now</h3>
+          <h3 class="maybe-us-font">Maybe Us — Out Now</h3>
           <p>
             The latest release from Chrissy Xin is now available
             on SoundCloud.
