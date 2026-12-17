@@ -2,307 +2,780 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CHRISSY XIN</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>CHRISSY XIN — Official Website</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+:root {
+  --black:#090909;
+  --panel:#11100f;
+  --cream:#e8dfd2;
+  --gold:#b99b78;
+  --muted:#958b80;
+  --line:#383129;
+  --sidebar:230px;
+}
 
-    body {
-      min-height: 100vh;
-      background: #080808;
-      color: #d0d0d0;
-      font-family: 'DM Sans', sans-serif;
-      overflow-x: hidden;
-    }
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth;scroll-padding-top:30px}
+body {
+  background:var(--black);
+  color:var(--cream);
+  font-family:"DM Sans",sans-serif;
+}
+a {color:inherit;text-decoration:none}
+button {font:inherit}
 
-    header {
-      height: 76px;
-      padding: 0 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #202020;
-    }
+.sidebar {
+  position:fixed;
+  right:0;top:0;
+  width:var(--sidebar);
+  height:100vh;
+  background:#10100f;
+  border-left:1px solid var(--line);
+  padding:34px 24px;
+  display:flex;
+  flex-direction:column;
+  z-index:20;
+}
 
-    .logo {
-      color: #e0e0e0;
-      text-decoration: none;
-      font-size: 32px;
-      font-weight: 500;
-      letter-spacing: 3px;
-    }
+.logo {
+  font:25px "Playfair Display",serif;
+  letter-spacing:.15em;
+}
+.logo small {
+  display:block;
+  font:9px "DM Mono",monospace;
+  color:var(--muted);
+  letter-spacing:.2em;
+  margin-top:9px;
+}
 
-    .menu-button {
-      width: 38px;
-      height: 38px;
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 7px;
-      cursor: pointer;
-    }
+.side-line {
+  height:1px;
+  background:var(--line);
+  margin:30px 0;
+}
 
-    .menu-button span {
-      display: block;
-      width: 28px;
-      height: 1px;
-      background: #d0d0d0;
-      transition: width 0.3s ease;
-    }
+.nav-title {
+  font:9px "DM Mono",monospace;
+  letter-spacing:.2em;
+  color:var(--gold);
+}
 
-    .menu-button span:last-child {
-      width: 19px;
-      margin-left: auto;
-    }
+nav {
+  display:grid;
+  gap:5px;
+  margin-top:18px;
+}
 
-    .menu-button:hover span:last-child {
-      width: 28px;
-    }
+nav a {
+  padding:15px 10px;
+  font-size:11px;
+  letter-spacing:.12em;
+  color:#b8aea2;
+  border:1px solid transparent;
+  transition:.25s;
+}
 
-    main {
-      padding: 75px 6% 60px;
-    }
+nav a span {
+  font:9px "DM Mono",monospace;
+  color:var(--gold);
+  margin-right:12px;
+}
 
-    .release {
-      text-align: left;
-    }
+nav a:hover,nav a.active {
+  background:#1b1916;
+  border-color:#514638;
+  color:white;
+}
 
-    .release h1 {
-      color: #ededed;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 34px;
-      font-weight: 400;
-      letter-spacing: 1px;
-      margin-bottom: 12px;
-    }
+.sidebar-bottom {
+  margin-top:auto;
+  font:9px/2 "DM Mono",monospace;
+  color:var(--muted);
+  letter-spacing:.12em;
+}
 
-    .status {
-      color: #bdbdbd;
-      font-size: 20px;
-      letter-spacing: 3px;
-      font-weight: 500;
-      margin-bottom: 12px;
-    }
+.socials {
+  display:flex;
+  gap:14px;
+  margin-top:15px;
+}
 
-    .date,
-    .time {
-      color: #a9a9a9;
-      font-size: 22px;
-      letter-spacing: 2px;
-      line-height: 1.7;
-      font-weight: 400;
-    }
+.main {
+  margin-right:var(--sidebar);
+  max-width:1700px;
+}
 
-    .discover {
-      display: inline-block;
-      margin-top: 23px;
-      padding: 15px 27px;
-      border: 1px solid #555;
-      color: #c0c0c0;
-      background: transparent;
-      text-decoration: none;
-      font-size: 28px;
-      font-weight: 500;
-      letter-spacing: 2px;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    }
+.topbar {
+  height:58px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  font:9px "DM Mono",monospace;
+  letter-spacing:.16em;
+  color:var(--muted);
+}
 
-    .discover:hover {
-      background: transparent;
-      color: #c0c0c0;
-      border-color: #d0d0d0;
-      box-shadow:
-        0 0 5px rgba(220, 220, 220, 0.35),
-        0 0 12px rgba(220, 220, 220, 0.18);
-    }
+.topbar strong {
+  color:var(--gold);
+  font-weight:400;
+}
 
-    .menu-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
-      z-index: 5;
-    }
+/* HERO */
 
-    .menu-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
+.hero {
+  min-height:690px;
+  padding:100px 9%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 78% 42%,#30271e 0%,#171411 28%,#090909 70%);
+}
 
-    .side-menu {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: min(430px, 85%);
-      height: 100vh;
-      background: #101010;
-      border-left: 1px solid #292929;
-      padding: 45px;
-      transform: translateX(100%);
-      transition: transform 0.4s ease;
-      z-index: 6;
-    }
+.hero:after {
+  content:"";
+  position:absolute;
+  width:480px;height:480px;
+  border:1px solid #a88a6855;
+  border-radius:50%;
+  right:5%;top:12%;
+  box-shadow:0 0 0 45px #b99b7808,
+             0 0 0 95px #b99b7805;
+  pointer-events:none;
+}
 
-    .side-menu.active {
-      transform: translateX(0);
-    }
+.eyebrow {
+  font:10px "DM Mono",monospace;
+  letter-spacing:.23em;
+  color:var(--gold);
+}
 
-    .close-button {
-      display: block;
-      margin-left: auto;
-      background: none;
-      border: none;
-      color: #c8c8c8;
-      font-size: 50px;
-      font-weight: 200;
-      cursor: pointer;
-      line-height: 1;
-    }
+.hero h1 {
+  font:500 clamp(65px,10vw,145px)/.87 "Playfair Display",serif;
+  letter-spacing:-.065em;
+  margin:35px 0 25px;
+  position:relative;
+  z-index:1;
+}
 
-    .navigation {
-      display: flex;
-      flex-direction: column;
-      gap: 27px;
-      margin-top: 75px;
-    }
+.hero h1 em {
+  display:block;
+  color:#c3a98b;
+  margin-left:10%;
+}
 
-    .navigation a {
-      color: #c9c9c9;
-      text-decoration: none;
-      font-size: 30px;
-      letter-spacing: 3px;
-      font-weight: 400;
-      transition: color 0.25s ease;
-    }
+.hero-description {
+  max-width:390px;
+  color:#b5aa9d;
+  font-size:13px;
+  line-height:1.9;
+  position:relative;
+  z-index:1;
+}
 
-    .navigation a:hover {
-      color: #fff;
-    }
+.actions {
+  display:flex;
+  gap:13px;
+  margin-top:35px;
+  flex-wrap:wrap;
+  position:relative;
+  z-index:1;
+}
 
-    @media (max-width: 600px) {
-      header {
-        height: 68px;
-        padding: 0 6%;
-      }
+.btn {
+  padding:16px 22px;
+  border:1px solid #9c8060;
+  font:9px "DM Mono",monospace;
+  letter-spacing:.15em;
+  transition:.25s;
+  display:inline-block;
+}
 
-      .logo {
-        font-size: 24px;
-      }
+.btn.primary {
+  background:var(--cream);
+  color:#111;
+  border-color:var(--cream);
+}
 
-      main {
-        padding-top: 65px;
-      }
+.btn:hover {
+  background:var(--gold);
+  color:#090909;
+  border-color:var(--gold);
+}
 
-      .release h1 {
-        font-size: 34px;
-      }
+.hero-index {
+  position:absolute;
+  right:5%;
+  bottom:35px;
+  writing-mode:vertical-rl;
+  color:#95816b;
+  font:9px "DM Mono",monospace;
+  letter-spacing:.2em;
+}
 
-      .status {
-        font-size: 20px;
-      }
+/* SECTIONS */
 
-      .date,
-      .time {
-        font-size: 22px;
-      }
+section.content {
+  padding:85px 9%;
+  border-bottom:1px solid var(--line);
+}
 
-      .discover {
-        font-size: 22px;
-      }
+.section-number {
+  font:10px "DM Mono",monospace;
+  color:var(--gold);
+  letter-spacing:.18em;
+}
 
-      .navigation a {
-        font-size: 26px;
-      }
+.section-heading {
+  font:500 clamp(38px,5vw,65px)/1.05 "Playfair Display",serif;
+  margin:17px 0 35px;
+}
 
-      .side-menu {
-        padding: 35px;
-      }
-    }
-  </style>
+.section-heading em {color:#bba185}
+
+.release {
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  border:1px solid #4a3d30;
+  background:#11100e;
+}
+
+.release-art {
+  min-height:350px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  background:radial-gradient(circle,#554331,#211a14 55%,#0c0b09);
+}
+
+.release-art:before,
+.release-art:after {
+  content:"";
+  position:absolute;
+  width:260px;height:260px;
+  border:1px solid #c4a47b66;
+  border-radius:50%;
+  transform:scaleX(1.3) rotate(-25deg);
+}
+
+.release-art:after {
+  width:340px;height:340px;
+  opacity:.5;
+}
+
+.release-art span {
+  font:italic 56px "Playfair Display",serif;
+  z-index:1;
+}
+
+.release-info {
+  padding:45px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.release-info h3 {
+  font:500 clamp(38px,5vw,65px)/1 "Playfair Display",serif;
+  margin:20px 0;
+}
+
+.release-info p {
+  color:#aaa095;
+  font-size:13px;
+  line-height:1.9;
+  max-width:400px;
+  margin-bottom:22px;
+}
+
+.release-date {
+  color:var(--gold);
+  font:10px "DM Mono",monospace;
+  letter-spacing:.14em;
+}
+
+.release-info .btn {align-self:flex-start}
+
+/* QUICK LINKS */
+
+.tiles {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.tile {
+  min-height:185px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  padding:25px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:.25s;
+}
+
+.tile:hover {
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+
+.tile small {
+  color:var(--gold);
+  font:10px "DM Mono",monospace;
+}
+
+.tile h3 {
+  font:25px "Playfair Display",serif;
+}
+
+.tile p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:9px;
+  line-height:1.7;
+}
+
+/* ARTIST */
+
+.artist {
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:65px;
+  align-items:center;
+}
+
+.artist-mark {
+  min-height:300px;
+  border:1px solid #4b3e31;
+  background:radial-gradient(circle at center,#30271e,#11100e 65%);
+  display:grid;
+  place-items:center;
+  font:italic 65px "Playfair Display",serif;
+}
+
+.artist-copy p {
+  font-size:14px;
+  line-height:2;
+  color:#b5aa9e;
+  margin-bottom:25px;
+}
+
+/* NEWS */
+
+.news-card {
+  padding:28px 0;
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:100px 1fr auto;
+  align-items:center;
+  gap:20px;
+}
+
+.news-card small {
+  color:var(--gold);
+  font:10px "DM Mono",monospace;
+}
+
+.news-card h3 {
+  font:24px "Playfair Display",serif;
+}
+
+.news-card p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:8px;
+}
+
+/* NOTICE */
+
+.notice {
+  background:#14110e;
+  border:1px solid #554330;
+  padding:35px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+}
+
+.notice h3 {
+  font:35px "Playfair Display",serif;
+  margin:10px 0;
+}
+
+.notice p {
+  color:#aaa095;
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* FOOTER */
+
+footer {
+  padding:65px 9%;
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:25px;
+}
+
+footer h2 {
+  font:35px "Playfair Display",serif;
+  letter-spacing:.1em;
+}
+
+footer p {
+  font:9px/2 "DM Mono",monospace;
+  color:var(--muted);
+  letter-spacing:.12em;
+}
+
+footer a {color:var(--gold)}
+
+/* MOBILE */
+
+.menu-toggle {
+  display:none;
+  background:none;
+  color:var(--cream);
+  border:1px solid var(--line);
+  padding:10px 13px;
+}
+
+@media(max-width:900px) {
+  :root {--sidebar:0px}
+  .main {margin:0}
+  .sidebar {
+    width:250px;
+    transform:translateX(100%);
+    transition:.3s;
+  }
+  .sidebar.open {transform:translateX(0)}
+  .menu-toggle {display:block}
+  .topbar {padding:0 22px}
+  .hero {min-height:600px;padding:80px 8%}
+  .hero:after {right:-200px}
+  .release,.artist {grid-template-columns:1fr}
+  .release-art {min-height:280px}
+  .tiles {grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:550px) {
+  .hero h1 {font-size:65px}
+  section.content {padding:65px 7%}
+  .tiles {grid-template-columns:1fr}
+  .release-info {padding:30px}
+  .news-card {grid-template-columns:65px 1fr}
+  .news-card>a {display:none}
+  .notice {align-items:flex-start;flex-direction:column}
+  footer {flex-direction:column;align-items:flex-start}
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <a href="index.html" class="logo">CHRISSY XIN</a>
+<aside class="sidebar" id="sidebar">
+  <a href="#home" class="logo">
+    CX.
+    <small>CHRISSY XIN · OFFICIAL</small>
+  </a>
 
-    <button class="menu-button" id="menuOpen" aria-label="Open navigation">
-      <span></span>
-      <span></span>
-    </button>
-  </header>
+  <div class="side-line"></div>
+  <div class="nav-title">MAIN MENU</div>
 
-  <main>
-    <section class="release">
-      <h1>MAYBE US</h1>
-      <p class="status">OUT NOW</p>
-      <p class="date">12 DECEMBER 2026</p>
-      <p class="time">MIDNIGHT JST</p>
+  <nav>
+    <a class="active" href="#home"><span>01</span> HOME</a>
+    <a href="#about"><span>02</span> ABOUT</a>
+    <a href="#music"><span>03</span> MUSIC</a>
+    <a href="#news"><span>04</span> NEWS</a>
+    <a href="scam-alert.html"><span>05</span> SCAM ALERT</a>
+    <a href="#contact"><span>06</span> CONTACT</a>
+  </nav>
 
-      <a
-        class="discover"
-        href="https://soundcloud.com/chrisxy_xin/maybe_us"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        DISCOVER RELEASE
+  <div class="sidebar-bottom">
+    <div class="side-line"></div>
+    INDEPENDENT ARTIST<br>
+    OFFICIAL WEBSITE<br>
+    EST. 2026
+    <div class="socials">
+      <a href="https://soundcloud.com/chrisxy_xin" target="_blank">SOUNDCLOUD ↗</a>
+    </div>
+  </div>
+</aside>
+
+<div class="main">
+
+<header class="topbar">
+  <span>INDEPENDENT ARTIST & PRODUCER</span>
+  <button class="menu-toggle" onclick="toggleMenu()">MENU ☰</button>
+  <strong>OFFICIAL WEBSITE · 2026</strong>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+  <div class="eyebrow">WELCOME TO THE OFFICIAL WEBSITE</div>
+
+  <h1>CHRISSY <em>XIN.</em></h1>
+
+  <p class="hero-description">
+    An independent artist and producer.
+    Discover the music, explore the latest releases
+    and follow the journey.
+  </p>
+
+  <div class="actions">
+    <a class="btn primary" href="#music">EXPLORE MUSIC ↗</a>
+    <a class="btn" href="#about">ABOUT THE ARTIST</a>
+  </div>
+
+  <div class="hero-index">001 — THE BEGINNING</div>
+</section>
+
+<!-- FEATURED RELEASE -->
+
+<section class="content" id="music">
+  <div class="section-number">01 — FEATURED RELEASE</div>
+  <h2 class="section-heading">THE LATEST <em>RELEASE.</em></h2>
+
+  <div class="release">
+
+    <div class="release-art">
+      <span>Maybe Us.</span>
+    </div>
+
+    <div class="release-info">
+      <div class="release-date">OUT NOW · 12 DECEMBER 2026</div>
+
+      <h3>MAYBE<br><em>US.</em></h3>
+
+      <p>
+        A story told through music.
+        Explore the latest release from Chrissy Xin
+        and listen on SoundCloud.
+      </p>
+
+      <a class="btn primary"
+         href="https://soundcloud.com/chrisxy_xin/maybe_us"
+         target="_blank">
+        DISCOVER RELEASE ↗
       </a>
-    </section>
-  </main>
+    </div>
 
-  <div class="menu-overlay" id="menuOverlay"></div>
+  </div>
+</section>
 
-  <aside class="side-menu" id="sideMenu">
-    <button class="close-button" id="menuClose" aria-label="Close navigation">
-      &times;
-    </button>
+<!-- EXPLORE -->
 
-    <nav class="navigation">
-      <a href="artist.html">ARTIST</a>
-      <a href="music.html">MUSIC</a>
-      <a href="news.html">NEWS</a>
-      <a href="contact.html">CONTACT</a>
-    </nav>
-  </aside>
+<section class="content">
+  <div class="section-number">02 — EXPLORE</div>
+  <h2 class="section-heading">MORE TO <em>DISCOVER.</em></h2>
 
-  <script>
-    const menuOpen = document.getElementById('menuOpen');
-    const menuClose = document.getElementById('menuClose');
-    const sideMenu = document.getElementById('sideMenu');
-    const menuOverlay = document.getElementById('menuOverlay');
+  <div class="tiles">
 
-    function openMenu() {
-      sideMenu.classList.add('active');
-      menuOverlay.classList.add('active');
+    <a href="#music" class="tile">
+      <small>01 / MUSIC</small>
+      <div>
+        <h3>Discography</h3>
+        <p>Explore music and releases.</p>
+      </div>
+    </a>
+
+    <a href="#about" class="tile">
+      <small>02 / ARTIST</small>
+      <div>
+        <h3>About Chrissy</h3>
+        <p>Discover the artist behind the music.</p>
+      </div>
+    </a>
+
+    <a href="#news" class="tile">
+      <small>03 / UPDATES</small>
+      <div>
+        <h3>Latest News</h3>
+        <p>Announcements and upcoming projects.</p>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="content" id="about">
+  <div class="section-number">03 — THE ARTIST</div>
+
+  <div class="artist">
+    <div class="artist-mark">CX.</div>
+
+    <div class="artist-copy">
+      <h2 class="section-heading">A NEW VOICE.<br><em>A NEW DIRECTION.</em></h2>
+
+      <p>
+        Chrissy Xin is an independent artist and producer
+        exploring creativity through sound and personal
+        expression.
+      </p>
+
+      <p>
+        Every release is another chapter.
+        This is only the beginning.
+      </p>
+
+      <a href="https://soundcloud.com/chrisxy_xin"
+         target="_blank" class="btn">
+        VISIT SOUNDCLOUD ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+
+<section class="content" id="news">
+  <div class="section-number">04 — UPDATES</div>
+  <h2 class="section-heading">LATEST <em>NEWS.</em></h2>
+
+  <div class="news-card">
+    <small>12.12.26</small>
+    <div>
+      <h3>MAYBE US — OUT NOW</h3>
+      <p>The latest single is now available on SoundCloud.</p>
+    </div>
+    <a href="https://soundcloud.com/chrisxy_xin/maybe_us"
+       target="_blank">↗</a>
+  </div>
+
+  <div class="news-card">
+    <small>2026</small>
+    <div>
+      <h3>THE OFFICIAL WEBSITE</h3>
+      <p>Explore the official home of Chrissy Xin.</p>
+    </div>
+    <a href="#home">↗</a>
+  </div>
+</section>
+
+<!-- SCAM ALERT -->
+
+<section class="content">
+  <div class="notice">
+    <div>
+      <div class="section-number">OFFICIAL NOTICE</div>
+      <h3>SCAM ALERT.</h3>
+      <p>
+        Beware of fake accounts and impersonators.
+        Protect your personal information and
+        only trust official communication channels.
+      </p>
+    </div>
+
+    <a href="scam-alert.html" class="btn">
+      READ NOTICE ↗
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="content" id="contact">
+  <div class="section-number">05 — CONNECT</div>
+  <h2 class="section-heading">STAY <em>CONNECTED.</em></h2>
+
+  <div class="tiles">
+    <a href="https://soundcloud.com/chrisxy_xin"
+       target="_blank" class="tile">
+      <small>01 / MUSIC</small>
+      <div><h3>SoundCloud ↗</h3>
+      <p>Listen to the releases.</p></div>
+    </a>
+
+    <a href="#home" class="tile">
+      <small>02 / WEBSITE</small>
+      <div><h3>Official Site</h3>
+      <p>Return to the homepage.</p></div>
+    </a>
+
+    <a href="scam-alert.html" class="tile">
+      <small>03 / SECURITY</small>
+      <div><h3>Scam Alert ↗</h3>
+      <p>Official safety information.</p></div>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div>
+    <h2>CHRISSY XIN.</h2>
+    <p>INDEPENDENT ARTIST & PRODUCER</p>
+  </div>
+
+  <div>
+    <p>© 2026 CHRISSY XIN</p>
+    <p><a href="scam-alert.html">SCAM ALERT</a></p>
+    <p>ALL RIGHTS RESERVED.</p>
+  </div>
+</footer>
+
+</div>
+
+<script>
+function toggleMenu() {
+  document.getElementById("sidebar").classList.toggle("open");
+}
+
+document.querySelectorAll(".sidebar nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.querySelectorAll(".sidebar nav a")
+      .forEach(item => item.classList.remove("active"));
+
+    link.classList.add("active");
+
+    document.getElementById("sidebar").classList.remove("open");
+  });
+});
+
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll(".sidebar nav a[href^='#']");
+
+window.addEventListener("scroll", () => {
+  let current = "home";
+
+  sections.forEach(section => {
+    if (window.scrollY >= section.offsetTop - 180) {
+      current = section.id;
     }
+  });
 
-    function closeMenu() {
-      sideMenu.classList.remove('active');
-      menuOverlay.classList.remove('active');
-    }
-
-    menuOpen.addEventListener('click', openMenu);
-    menuClose.addEventListener('click', closeMenu);
-    menuOverlay.addEventListener('click', closeMenu);
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeMenu();
-    });
-  </script>
+  navLinks.forEach(link => {
+    link.classList.toggle(
+      "active",
+      link.getAttribute("href") === "#" + current
+    );
+  });
+});
+</script>
 
 </body>
 </html>
