@@ -19,7 +19,6 @@
   --grey:#929292;
   --muted:#777;
   --line:#858585;
-  --soft-line:#484848;
   --serif:"Playfair Display",serif;
 }
 
@@ -35,7 +34,7 @@ html {
 }
 
 body {
-  background:var(--black);
+  background:#080808;
   color:var(--white);
   font-family:var(--serif);
   font-style:italic;
@@ -104,7 +103,8 @@ button {
   width:225px;
   height:calc(100vh - 76px);
   padding:43px 30px;
-  background:#0c0c0c;
+  background:
+    linear-gradient(160deg,#151515,#090909 65%);
   border-left:1px solid #777;
   z-index:900;
 }
@@ -146,6 +146,13 @@ section {
   padding:110px 9%;
   border-bottom:1px solid #777;
   position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+
+section > * {
+  position:relative;
+  z-index:2;
 }
 
 .eyebrow,
@@ -186,54 +193,77 @@ footer {
   line-height:2;
 }
 
-/* HOMEPAGE */
+/* REUSABLE BACKGROUND DETAILS */
+
+section::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.8;
+}
+
+section::after {
+  content:"";
+  position:absolute;
+  top:35px;
+  right:35px;
+  width:75px;
+  height:75px;
+  border-top:1px solid rgba(210,210,210,.35);
+  border-right:1px solid rgba(210,210,210,.35);
+  z-index:1;
+  pointer-events:none;
+}
+
+/* HOME */
 
 .hero {
   min-height:720px;
   display:flex;
   flex-direction:column;
   justify-content:center;
-  overflow:hidden;
-
-  /* Smooth, continuous gradient */
   background:
     linear-gradient(
       115deg,
       #080808 0%,
-      #101010 25%,
-      #191919 48%,
-      #202020 68%,
-      #111111 100%
+      #101010 27%,
+      #1b1b1b 53%,
+      #171717 75%,
+      #0b0b0b 100%
     );
-  position:relative;
 }
 
 .hero::before {
-  content:"";
-  position:absolute;
-  inset:0;
   background:
     radial-gradient(
       ellipse at 72% 42%,
-      rgba(180,180,180,.12) 0%,
-      rgba(130,130,130,.07) 24%,
-      rgba(50,50,50,.035) 48%,
+      rgba(190,190,190,.13) 0%,
+      rgba(140,140,140,.075) 23%,
+      rgba(60,60,60,.035) 48%,
       transparent 72%
+    ),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 75px,
+      rgba(255,255,255,.018) 76px,
+      transparent 77px
     );
-  pointer-events:none;
 }
 
 .hero::after {
-  content:"CX";
-  position:absolute;
-  right:2%;
-  bottom:-105px;
-  font-size:clamp(250px,36vw,500px);
-  font-weight:700;
-  letter-spacing:-35px;
-  line-height:1;
-  color:rgba(255,255,255,.045);
-  pointer-events:none;
+  top:auto;
+  right:8%;
+  bottom:75px;
+  width:180px;
+  height:180px;
+  border:1px solid rgba(210,210,210,.18);
+  border-radius:50%;
+  box-shadow:
+    0 0 0 20px rgba(255,255,255,.018),
+    0 0 0 40px rgba(255,255,255,.012);
 }
 
 .hero-content {
@@ -281,11 +311,31 @@ footer {
 
 /* MUSIC */
 
+#music {
+  background:linear-gradient(145deg,#101010,#080808 70%);
+}
+
+#music::before {
+  background:
+    radial-gradient(ellipse at 90% 15%,rgba(180,180,180,.11),transparent 48%),
+    linear-gradient(120deg,transparent 55%,rgba(255,255,255,.025) 55.2%,transparent 55.5%);
+}
+
+#music::after {
+  top:55px;
+  right:55px;
+  width:100px;
+  height:100px;
+  border:1px solid rgba(220,220,220,.2);
+  transform:rotate(45deg);
+}
+
 .release-card {
   margin-top:48px;
   padding:38px;
   border:1px solid #999;
-  background:linear-gradient(135deg,#181818,#0e0e0e);
+  background:
+    linear-gradient(135deg,rgba(40,40,40,.7),rgba(12,12,12,.95));
   position:relative;
 }
 
@@ -359,6 +409,30 @@ footer {
 
 /* DISCOVER */
 
+#discover {
+  background:linear-gradient(120deg,#090909,#151515 55%,#0a0a0a);
+}
+
+#discover::before {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 90px,
+      rgba(255,255,255,.025) 91px,
+      transparent 92px
+    );
+}
+
+#discover::after {
+  top:50px;
+  right:50px;
+  width:110px;
+  height:110px;
+  border:1px solid rgba(220,220,220,.2);
+  transform:rotate(45deg);
+}
+
 .discover-list {
   margin-top:45px;
   border-top:1px solid #888;
@@ -375,7 +449,7 @@ footer {
 }
 
 .discover-item:hover {
-  background:#151515;
+  background:rgba(255,255,255,.035);
   padding-left:24px;
   padding-right:24px;
 }
@@ -399,7 +473,34 @@ footer {
   font-size:23px;
 }
 
-/* ABOUT — TEXT ONLY */
+/* ABOUT */
+
+#about {
+  background:
+    linear-gradient(140deg,#151515 0%,#0a0a0a 60%,#101010 100%);
+}
+
+#about::before {
+  background:
+    radial-gradient(ellipse at 5% 85%,rgba(180,180,180,.09),transparent 45%),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 110px,
+      rgba(255,255,255,.018) 111px,
+      transparent 112px
+    );
+}
+
+#about::after {
+  top:55px;
+  right:55px;
+  width:125px;
+  height:125px;
+  border:1px solid rgba(220,220,220,.18);
+  border-radius:50%;
+  box-shadow:0 0 0 18px rgba(255,255,255,.015);
+}
 
 .artist {
   display:block;
@@ -423,6 +524,25 @@ footer {
 }
 
 /* NEWS */
+
+#news {
+  background:linear-gradient(125deg,#090909,#171717 50%,#0b0b0b);
+}
+
+#news::before {
+  background:
+    linear-gradient(90deg,transparent 0%,rgba(255,255,255,.025) 50%,transparent 100%),
+    radial-gradient(ellipse at 95% 80%,rgba(180,180,180,.09),transparent 45%);
+}
+
+#news::after {
+  top:50px;
+  right:50px;
+  width:90px;
+  height:90px;
+  border:1px solid rgba(220,220,220,.2);
+  transform:rotate(45deg);
+}
 
 .news-list {
   margin-top:45px;
@@ -455,12 +575,36 @@ footer {
   white-space:nowrap;
 }
 
-/* ONE OFFICIAL INFORMATION SECTION */
+/* OFFICIAL INFORMATION */
+
+#official {
+  background:linear-gradient(145deg,#141414,#090909 65%,#171717);
+}
+
+#official::before {
+  background:
+    radial-gradient(ellipse at 85% 15%,rgba(200,200,200,.10),transparent 45%),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 100px,
+      rgba(255,255,255,.018) 101px,
+      transparent 102px
+    );
+}
+
+#official::after {
+  top:55px;
+  right:55px;
+  width:105px;
+  height:105px;
+  border:1px solid rgba(220,220,220,.2);
+}
 
 .information-panel {
   margin-top:45px;
   border:1.5px solid #aaa;
-  background:#111;
+  background:rgba(12,12,12,.8);
   position:relative;
 }
 
@@ -550,6 +694,7 @@ footer {
   font-size:12px;
   letter-spacing:1px;
   border-top:1px solid #777;
+  background:linear-gradient(90deg,#080808,#151515,#080808);
 }
 
 /* MOBILE */
@@ -608,8 +753,17 @@ footer {
   }
 
   .hero::after {
-    font-size:260px;
-    bottom:-35px;
+    width:110px;
+    height:110px;
+    right:8%;
+    bottom:45px;
+  }
+
+  section::after {
+    width:45px;
+    height:45px;
+    top:22px;
+    right:22px;
   }
 
   .release-card {
@@ -672,8 +826,6 @@ footer {
 
 <main>
 
-<!-- 01 HOME -->
-
 <section class="hero" id="home">
   <div class="hero-content">
     <div class="eyebrow">OFFICIAL ARTIST WEBSITE</div>
@@ -690,8 +842,6 @@ footer {
     </div>
   </div>
 </section>
-
-<!-- 02 MUSIC -->
 
 <section id="music">
   <div class="section-number">02 — MUSIC</div>
@@ -729,8 +879,6 @@ footer {
     </a>
   </div>
 </section>
-
-<!-- 03 DISCOVER MORE -->
 
 <section id="discover">
   <div class="section-number">03 — EXPLORE</div>
@@ -771,8 +919,6 @@ footer {
   </div>
 </section>
 
-<!-- 04 ABOUT -->
-
 <section id="about">
   <div class="section-number">04 — ABOUT</div>
   <div class="eyebrow">BEHIND THE NAME</div>
@@ -799,8 +945,6 @@ footer {
   </div>
 </section>
 
-<!-- 05 NEWS -->
-
 <section id="news">
   <div class="section-number">05 — UPDATES</div>
   <div class="eyebrow">LATEST UPDATES</div>
@@ -824,8 +968,6 @@ footer {
 
   </div>
 </section>
-
-<!-- 06 OFFICIAL INFORMATION: ONE SCAM ALERT ONLY -->
 
 <section id="official">
   <div class="section-number">06 — IMPORTANT INFORMATION</div>
