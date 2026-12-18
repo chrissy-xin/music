@@ -9,15 +9,14 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
   --black: #080808;
   --silver: #c5c5c5;
   --bright: #eeeeee;
-  --grey: #888;
-  --line: rgba(190,190,190,.25);
+  --line: rgba(190,190,190,.22);
   --body: "DM Sans", sans-serif;
   --heading: "Cormorant Garamond", Georgia, serif;
   --mono: "DM Mono", monospace;
@@ -31,14 +30,14 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 35px;
+  scroll-padding-top: 25px;
 }
 
 body {
   background: var(--black);
   color: var(--silver);
   font-family: var(--body);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 300;
   line-height: 1.7;
   overflow-x: hidden;
@@ -59,7 +58,11 @@ a {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background: radial-gradient(ellipse at 75% 15%, rgba(255,255,255,.045), transparent 40%);
+  background: radial-gradient(
+    ellipse at 75% 15%,
+    rgba(255,255,255,.035),
+    transparent 40%
+  );
 }
 
 .top-line {
@@ -78,9 +81,9 @@ a {
   position: fixed;
   top: 0;
   right: 0;
-  width: 245px;
+  width: 220px;
   height: 100vh;
-  padding: 35px 27px;
+  padding: 30px 23px;
   border-left: 1px solid var(--line);
   background: rgba(8,8,8,.97);
   z-index: 15;
@@ -91,8 +94,8 @@ a {
 
 .sidebar-brand {
   font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 3px;
+  font-size: 11px;
+  letter-spacing: 2.5px;
   color: var(--bright);
 }
 
@@ -100,30 +103,30 @@ a {
   margin-top: 5px;
   color: #777;
   font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 1.5px;
+  font-size: 8px;
+  letter-spacing: 1.3px;
 }
 
 .nav-list {
   display: flex;
   flex-direction: column;
-  margin-top: 55px;
+  margin-top: 42px;
 }
 
 .nav-list a {
   display: flex;
   justify-content: space-between;
-  padding: 11px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--line);
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 1.7px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
   color: #999;
   transition: .25s;
 }
 
 .nav-list a span {
-  font-size: 9px;
+  font-size: 8px;
   color: #666;
 }
 
@@ -135,9 +138,9 @@ a {
 .sidebar-bottom {
   color: #666;
   font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 1.3px;
-  line-height: 2.1;
+  font-size: 8px;
+  letter-spacing: 1.2px;
+  line-height: 2;
 }
 
 .menu-toggle {
@@ -147,36 +150,36 @@ a {
 /* MAIN */
 
 main {
-  width: calc(100% - 245px);
+  width: calc(100% - 220px);
   position: relative;
   z-index: 1;
 }
 
 section {
   position: relative;
-  padding: 76px 8.5%;
+  padding: 58px 8%;
   border-bottom: 1px solid var(--line);
 }
 
 .section-inner {
-  max-width: 1050px;
+  max-width: 950px;
   margin: auto;
 }
 
 .section-label {
   display: flex;
   align-items: center;
-  gap: 13px;
-  margin-bottom: 22px;
+  gap: 12px;
+  margin-bottom: 20px;
   color: #999;
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 2.5px;
+  font-size: 9px;
+  letter-spacing: 2px;
 }
 
 .section-label::after {
   content: "";
-  width: 45px;
+  width: 35px;
   height: 1px;
   background: #888;
 }
@@ -185,67 +188,47 @@ h1, h2, h3 {
   font-family: var(--heading);
   font-weight: 400;
   color: var(--bright);
-  line-height: 1.05;
+  line-height: 1.1;
 }
 
 h2 {
-  font-size: clamp(42px, 5.5vw, 70px);
-  margin-bottom: 20px;
+  font-size: clamp(34px, 4vw, 48px);
+  margin-bottom: 15px;
 }
 
 h3 {
-  font-size: 32px;
+  font-size: 25px;
 }
 
 p {
-  max-width: 650px;
+  max-width: 600px;
   color: #aaa;
-  font-size: 13px;
-  line-height: 1.9;
+  font-size: 12px;
+  line-height: 1.85;
 }
 
 /* ABOUT */
 
 #about {
   background: #0b0b0b;
-  min-height: 75vh;
+  min-height: 48vh;
   display: flex;
   align-items: center;
 }
 
-.about-layout {
-  display: grid;
-  grid-template-columns: .9fr 1.1fr;
-  gap: 55px;
-  align-items: start;
-}
-
-.about-number {
-  margin-top: 12px;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #888;
-}
-
 .about-copy {
-  padding-top: 8px;
+  max-width: 650px;
 }
 
 .about-copy p + p {
-  margin-top: 15px;
-}
-
-.about-line {
-  height: 1px;
-  background: linear-gradient(90deg, #999, transparent);
-  margin: 25px 0 17px;
+  margin-top: 13px;
 }
 
 .about-signature {
+  margin-top: 20px;
   font-family: var(--heading);
   font-style: italic;
-  font-size: 27px;
+  font-size: 23px;
   color: #ddd;
 }
 
@@ -257,20 +240,24 @@ p {
 
 .release-card {
   position: relative;
-  margin-top: 28px;
-  padding: 35px;
+  margin-top: 23px;
+  padding: 27px;
   border: 1px solid #777;
-  background: linear-gradient(135deg, rgba(255,255,255,.055), transparent 70%);
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.045),
+    transparent 70%
+  );
 }
 
 .release-top {
   display: flex;
   justify-content: space-between;
   gap: 15px;
-  margin-bottom: 25px;
+  margin-bottom: 18px;
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 2px;
+  font-size: 9px;
+  letter-spacing: 1.7px;
   color: #ccc;
 }
 
@@ -278,32 +265,32 @@ p {
   font-family: var(--heading);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(48px, 7vw, 82px);
+  font-size: clamp(42px, 5vw, 62px);
   color: #eee;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .release-meta {
   display: flex;
-  gap: 20px;
+  gap: 18px;
   flex-wrap: wrap;
-  margin: 16px 0 30px;
+  margin: 14px 0 22px;
   color: #999;
   font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 1.5px;
+  font-size: 8px;
+  letter-spacing: 1.3px;
 }
 
 .release-link {
   display: inline-flex;
   align-items: center;
-  gap: 15px;
+  gap: 12px;
   margin-top: 5px;
-  padding: 13px 20px;
+  padding: 10px 15px;
   border: 1px solid #999;
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 1.5px;
+  font-size: 9px;
+  letter-spacing: 1.4px;
   color: #ddd;
   transition: .25s;
 }
@@ -320,44 +307,44 @@ p {
 }
 
 .discover-list {
-  margin-top: 27px;
+  margin-top: 22px;
   border-top: 1px solid #888;
 }
 
 .discover-item {
   display: grid;
-  grid-template-columns: 55px 1fr 30px;
+  grid-template-columns: 45px 1fr 25px;
   align-items: center;
-  gap: 17px;
-  padding: 21px 7px;
+  gap: 15px;
+  padding: 17px 6px;
   border-bottom: 1px solid var(--line);
   transition: .25s;
 }
 
 .discover-item:hover {
-  padding-left: 14px;
+  padding-left: 12px;
   background: rgba(255,255,255,.025);
 }
 
 .discover-index {
   color: #777;
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 1.5px;
+  font-size: 9px;
+  letter-spacing: 1.3px;
 }
 
 .discover-item h3 {
-  font-size: 28px;
-  margin-bottom: 4px;
+  font-size: 23px;
+  margin-bottom: 3px;
 }
 
 .discover-item p {
-  font-size: 11px;
+  font-size: 10px;
 }
 
 .discover-arrow {
   color: #bbb;
-  font-size: 19px;
+  font-size: 17px;
 }
 
 /* NEWS */
@@ -368,29 +355,29 @@ p {
 
 .news-card {
   display: grid;
-  grid-template-columns: 135px 1fr;
-  gap: 30px;
-  padding: 27px;
-  margin-top: 25px;
+  grid-template-columns: 115px 1fr;
+  gap: 25px;
+  padding: 23px;
+  margin-top: 22px;
   border: 1px solid #777;
-  background: rgba(255,255,255,.025);
+  background: rgba(255,255,255,.02);
 }
 
 .news-date {
   color: #999;
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 1.5px;
+  font-size: 9px;
+  letter-spacing: 1.3px;
 }
 
 .news-card h3 {
-  font-size: clamp(30px, 4vw, 43px);
-  margin-bottom: 12px;
+  font-size: clamp(25px, 3vw, 35px);
+  margin-bottom: 10px;
   font-style: italic;
 }
 
 .news-card p {
-  margin-bottom: 15px;
+  margin-bottom: 12px;
 }
 
 /* OFFICIAL INFORMATION */
@@ -400,56 +387,56 @@ p {
 }
 
 .official-panel {
-  margin-top: 20px;
-  padding: 30px;
+  margin-top: 18px;
+  padding: 25px;
   border: 1px solid #777;
-  background: rgba(255,255,255,.025);
+  background: rgba(255,255,255,.02);
 }
 
 .official-number {
   color: #999;
   font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
+  font-size: 8px;
+  letter-spacing: 1.8px;
+  margin-bottom: 10px;
 }
 
 .official-heading {
-  font-size: clamp(36px, 4.5vw, 53px);
-  margin-bottom: 13px;
+  font-size: clamp(30px, 3.5vw, 42px);
+  margin-bottom: 10px;
 }
 
 .notice-link {
   display: inline-block;
-  margin-top: 17px;
+  margin-top: 14px;
   padding-bottom: 5px;
   border-bottom: 1px solid #aaa;
   color: #ddd;
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 1.5px;
+  font-size: 9px;
+  letter-spacing: 1.4px;
 }
 
 .official-divider {
   height: 1px;
-  margin: 28px 0;
+  margin: 24px 0;
   background: linear-gradient(90deg, #888, transparent);
 }
 
 .connect-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 18px;
+  gap: 10px;
+  margin-top: 15px;
 }
 
 .connect-links a {
-  padding: 10px 15px;
+  padding: 9px 13px;
   border: 1px solid #777;
   color: #ddd;
   font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 1.5px;
+  font-size: 8px;
+  letter-spacing: 1.4px;
   transition: .25s;
 }
 
@@ -461,14 +448,14 @@ p {
 /* FOOTER */
 
 footer {
-  width: calc(100% - 245px);
-  margin-right: 245px;
+  width: calc(100% - 220px);
+  margin-right: 220px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 15px;
-  padding: 28px 8.5%;
+  gap: 12px;
+  padding: 23px 8%;
   border-top: 1px solid var(--line);
   background: #080808;
 }
@@ -476,13 +463,13 @@ footer {
 .footer-name {
   font-family: var(--heading);
   font-style: italic;
-  font-size: 25px;
+  font-size: 21px;
   color: #ddd;
 }
 
 footer p {
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 7px;
   letter-spacing: 1px;
   color: #777;
 }
@@ -491,17 +478,17 @@ footer p {
 
 @media (max-width: 1000px) and (min-width: 761px) {
   .sidebar {
-    width: 210px;
-    padding: 30px 20px;
+    width: 195px;
+    padding: 27px 18px;
   }
 
   main {
-    width: calc(100% - 210px);
+    width: calc(100% - 195px);
   }
 
   footer {
-    width: calc(100% - 210px);
-    margin-right: 210px;
+    width: calc(100% - 195px);
+    margin-right: 195px;
   }
 
   section {
@@ -517,7 +504,7 @@ footer p {
     width: 280px;
     max-width: 85vw;
     transform: translateX(100%);
-    padding: 80px 27px 35px;
+    padding: 75px 25px 30px;
     transition: transform .3s ease;
   }
 
@@ -528,16 +515,16 @@ footer p {
   .menu-toggle {
     display: block;
     position: fixed;
-    top: 15px;
-    right: 15px;
+    top: 13px;
+    right: 13px;
     z-index: 25;
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
     color: #eee;
     border: 1px solid #777;
     background: #111;
     cursor: pointer;
-    font-size: 18px;
+    font-size: 17px;
   }
 
   main {
@@ -545,39 +532,34 @@ footer p {
   }
 
   section {
-    padding: 65px 7%;
+    padding: 48px 7%;
   }
 
   #about {
-    min-height: 85vh;
-    padding-top: 85px;
+    min-height: 55vh;
+    padding-top: 75px;
   }
 
-  .about-layout {
-    grid-template-columns: 1fr;
-    gap: 23px;
+  .about-copy {
+    max-width: 100%;
   }
 
   .release-card {
-    padding: 25px 18px;
-  }
-
-  .release-top {
-    font-size: 9px;
+    padding: 22px 16px;
   }
 
   .release-meta {
-    gap: 12px;
+    gap: 10px;
   }
 
   .news-card {
     grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 21px;
+    gap: 10px;
+    padding: 19px;
   }
 
   .official-panel {
-    padding: 23px 18px;
+    padding: 20px 16px;
   }
 
   .connect-links {
@@ -588,7 +570,7 @@ footer p {
   footer {
     width: 100%;
     margin: 0;
-    padding: 25px 7%;
+    padding: 22px 7%;
     align-items: flex-start;
     flex-direction: column;
   }
@@ -629,30 +611,22 @@ aria-label="Open navigation" aria-expanded="false">☰</button>
   <!-- ABOUT -->
   <section id="about">
     <div class="section-inner">
-      <div class="section-label">01 — THE ARTIST</div>
 
-      <div class="about-layout">
-        <div>
-          <h2>About<br>Chrissy Xin</h2>
-          <div class="about-number">ARTIST / PRODUCER</div>
-        </div>
+      <div class="about-copy">
+        <p>
+          Chrissy Xin is an independent artist and producer exploring
+          sound, creativity and personal expression.
+        </p>
 
-        <div class="about-copy">
-          <p>
-            Chrissy Xin is an independent artist and producer exploring
-            sound, creativity and personal expression.
-          </p>
+        <p>
+          Her work brings together musical ideas and creative
+          direction, with each release representing a different
+          part of her artistic journey.
+        </p>
 
-          <p>
-            Her work brings together musical ideas and creative
-            direction, with each release representing a different
-            part of her artistic journey.
-          </p>
-
-          <div class="about-line"></div>
-          <div class="about-signature">Chrissy Xin</div>
-        </div>
+        <div class="about-signature">Chrissy Xin</div>
       </div>
+
     </div>
   </section>
 
