@@ -112,6 +112,41 @@ main {
   width: calc(100% - 225px);
 }
 
+/* TOP-RIGHT JST CLOCK */
+
+.topbar {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 9%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.clock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #e6ecf5;
+}
+
+.clock-label {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #e6ecf5;
+}
+
+#jst-clock {
+  color: #e6ecf5;
+  font-variant-numeric: tabular-nums;
+}
+
+/* SHARED EDITORIAL STYLE */
+
 section {
   padding: 48px 9%;
   border-bottom: 1px solid var(--line);
@@ -123,8 +158,6 @@ section {
   max-width: 1050px;
   margin: 0 auto;
 }
-
-/* SHARED EDITORIAL STYLE */
 
 .section-kicker {
   font-family: 'DM Mono', monospace;
@@ -319,6 +352,11 @@ footer {
     padding-right: 7%;
   }
 
+  .topbar {
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+
   .about-copy p {
     font-size: 14px;
   }
@@ -358,6 +396,11 @@ footer {
   main {
     margin-left: 0;
     width: 100%;
+  }
+
+  .topbar {
+    min-height: 43px;
+    padding: 0 7%;
   }
 
   section {
@@ -421,6 +464,15 @@ footer {
 </aside>
 
 <main>
+
+  <!-- LIVE JAPAN STANDARD TIME -->
+
+  <div class="topbar">
+    <div class="clock">
+      <span class="clock-label">JAPAN · JST</span>
+      <span id="jst-clock">--:--:--</span>
+    </div>
+  </div>
 
   <!-- 01 — ABOUT -->
 
@@ -533,6 +585,25 @@ footer {
   </footer>
 
 </main>
+
+<script>
+function updateJST() {
+  const now = new Date();
+
+  const time = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Tokyo',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  }).format(now);
+
+  document.getElementById('jst-clock').textContent = time;
+}
+
+updateJST();
+setInterval(updateJST, 1000);
+</script>
 
 </body>
 </html>
