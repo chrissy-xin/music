@@ -10,7 +10,6 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
@@ -40,6 +39,7 @@ body {
   font-family: 'DM Sans', sans-serif;
   font-weight: 300;
   overflow-x: hidden;
+  padding-top: 39px;
 }
 
 a {
@@ -112,36 +112,49 @@ main {
   width: calc(100% - 225px);
 }
 
-/* TOP-RIGHT JST CLOCK */
+/* FIXED JAPAN CLOCK */
 
-.topbar {
-  width: 100%;
-  min-height: 48px;
-  padding: 0 9%;
+.clock-bar {
+  position: fixed;
+  top: 0;
+  left: 225px;
+  right: 0;
+  width: auto;
+  height: 39px;
+  overflow: hidden;
   display: flex;
-  justify-content: flex-end;
   align-items: center;
+  justify-content: flex-end;
+  padding: 0 9%;
   border-bottom: 1px solid var(--line);
+  background: #080808;
+  z-index: 100;
 }
 
-.clock {
+.clock-track {
+  display: flex;
+  width: max-content;
+  flex-shrink: 0;
+  animation: none;
+}
+
+.clock-content {
   display: flex;
   align-items: center;
   gap: 10px;
+  padding: 0;
+  white-space: nowrap;
   font-family: 'DM Mono', monospace;
   font-size: 9px;
   letter-spacing: 1.5px;
   color: #e6ecf5;
 }
 
-.clock-label {
-  font-size: 8px;
-  letter-spacing: 2px;
-  color: #e6ecf5;
+.clock-content[aria-hidden="true"] {
+  display: none;
 }
 
-#jst-clock {
-  color: #e6ecf5;
+.clock-time {
   font-variant-numeric: tabular-nums;
 }
 
@@ -150,7 +163,7 @@ main {
 section {
   padding: 48px 9%;
   border-bottom: 1px solid var(--line);
-  scroll-margin-top: 25px;
+  scroll-margin-top: 55px;
 }
 
 .section-inner {
@@ -202,7 +215,7 @@ section {
   border-color: #e6ecf5;
 }
 
-/* 01 — ABOUT */
+/* ABOUT */
 
 #about {
   min-height: auto;
@@ -234,7 +247,7 @@ section {
   font-style: italic;
 }
 
-/* 04 — NEWS */
+/* LATEST NEWS */
 
 #news {
   min-height: auto;
@@ -263,7 +276,7 @@ section {
   color: #e6ecf5;
 }
 
-/* 05 — IMPORTANT INFORMATION */
+/* IMPORTANT INFORMATION */
 
 #scam-alert {
   padding-top: 55px;
@@ -347,12 +360,11 @@ footer {
     width: calc(100% - 195px);
   }
 
-  section {
-    padding-left: 7%;
-    padding-right: 7%;
+  .clock-bar {
+    left: 195px;
   }
 
-  .topbar {
+  section {
     padding-left: 7%;
     padding-right: 7%;
   }
@@ -365,6 +377,10 @@ footer {
 /* MOBILE */
 
 @media (max-width: 600px) {
+  body {
+    padding-top: 36px;
+  }
+
   .sidebar {
     position: relative;
     width: 100%;
@@ -398,9 +414,9 @@ footer {
     width: 100%;
   }
 
-  .topbar {
-    min-height: 43px;
-    padding: 0 7%;
+  .clock-bar {
+    left: 0;
+    height: 36px;
   }
 
   section {
@@ -465,16 +481,18 @@ footer {
 
 <main>
 
-  <!-- LIVE JAPAN STANDARD TIME -->
+  <!-- FIXED JAPAN STANDARD TIME -->
 
-  <div class="topbar">
-    <div class="clock">
-      <span class="clock-label">JAPAN · JST</span>
-      <span id="jst-clock">--:--:--</span>
+  <div class="clock-bar">
+    <div class="clock-track">
+      <div class="clock-content">
+        <span>JAPAN · JST</span>
+        <span class="clock-time" id="jst-clock">--:--:--</span>
+      </div>
     </div>
   </div>
 
-  <!-- 01 — ABOUT -->
+  <!-- ABOUT -->
 
   <section id="about">
     <div class="section-inner">
@@ -494,7 +512,7 @@ footer {
     </div>
   </section>
 
-  <!-- 04 — LATEST NEWS -->
+  <!-- LATEST NEWS -->
 
   <section id="news">
     <div class="section-inner">
@@ -521,7 +539,7 @@ footer {
     </div>
   </section>
 
-  <!-- 05 — IMPORTANT INFORMATION -->
+  <!-- IMPORTANT INFORMATION -->
 
   <section id="scam-alert">
     <div class="section-inner">
@@ -588,15 +606,13 @@ footer {
 
 <script>
 function updateJST() {
-  const now = new Date();
-
   const time = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Tokyo',
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
     hour12: false
-  }).format(now);
+  }).format(new Date());
 
   document.getElementById('jst-clock').textContent = time;
 }
