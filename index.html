@@ -46,7 +46,6 @@
     }
 
     /* LIVE JAPAN TIME */
-
     .timebar {
       position: fixed;
       z-index: 100;
@@ -101,7 +100,6 @@
     }
 
     /* LEFT PANEL */
-
     .sidebar {
       position: fixed;
       top: var(--topbar-height);
@@ -178,7 +176,6 @@
     }
 
     /* MAIN CONTENT */
-
     main {
       margin-left: var(--sidebar-width);
       padding-top: var(--topbar-height);
@@ -210,7 +207,6 @@
     }
 
     /* ABOUT */
-
     #about {
       min-height: calc(100vh - var(--topbar-height));
     }
@@ -219,11 +215,12 @@
       max-width: 670px;
     }
 
+    /* REDUCED ABOUT TEXT SIZE */
     .about-copy p {
       margin-bottom: 20px;
       font-family: "Cormorant Garamond", serif;
-      font-size: clamp(21px, 2.3vw, 29px);
-      line-height: 1.45;
+      font-size: clamp(16px, 1.25vw, 18px);
+      line-height: 1.8;
       font-weight: 400;
       color: var(--cream);
     }
@@ -238,7 +235,6 @@
     }
 
     /* RECTANGULAR CONTENT PANELS */
-
     .content-card {
       width: 100%;
       padding: 42px 45px;
@@ -288,13 +284,11 @@
     }
 
     /* LATEST NEWS */
-
     #news {
       min-height: 78vh;
     }
 
     /* IMPORTANT INFORMATION */
-
     #scam-alert {
       min-height: 85vh;
     }
@@ -358,7 +352,6 @@
     }
 
     /* FOOTER */
-
     footer {
       margin-left: var(--sidebar-width);
       padding: 25px 9%;
@@ -372,7 +365,6 @@
     }
 
     /* MOBILE */
-
     @media (max-width: 760px) {
       :root {
         --sidebar-width: 0px;
@@ -440,8 +432,10 @@
         min-height: 75vh;
       }
 
+      /* SMALLER ABOUT TEXT ON MOBILE TOO */
       .about-copy p {
-        font-size: 24px;
+        font-size: 16px;
+        line-height: 1.8;
       }
 
       .signature {
@@ -493,7 +487,6 @@
   <!-- LIVE JAPAN STANDARD TIME -->
   <div class="timebar">
     <div class="time-location">TOKYO, JAPAN</div>
-
     <div class="time-right">
       <span class="live-label">
         <span class="live-dot"></span>
@@ -506,7 +499,6 @@
 
   <!-- LEFT PANEL -->
   <aside class="sidebar">
-
     <div>
       <a href="#about" class="brand">
         <span class="brand-name">CHRISSY XIN</span>
@@ -524,7 +516,6 @@
       INDEPENDENT ARTIST<br>
       © CHRISSY XIN
     </div>
-
   </aside>
 
   <!-- MAIN PAGE -->
@@ -534,7 +525,6 @@
     <section class="section" id="about">
       <div class="section-inner">
         <div class="about-copy">
-
           <p>
             Chrissy Xin is an independent artist and producer exploring sound, creativity and personal expression.
           </p>
@@ -544,7 +534,6 @@
           </p>
 
           <span class="signature">Chrissy Xin</span>
-
         </div>
       </div>
     </section>
