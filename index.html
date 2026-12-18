@@ -2,651 +2,624 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
-  <title>Chrissy Xin — Official Website</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --background: #090909;
-      --panel: #10100f;
-      --cream: #e4d8ca;
-      --muted: #938b82;
-      --line: rgba(228, 216, 202, 0.16);
-      --sidebar-width: 225px;
-      --topbar-height: 46px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background: var(--background);
-    }
-
-    body {
-      background: var(--background);
-      color: var(--cream);
-      font-family: "DM Sans", sans-serif;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* LIVE JAPAN TIME */
-    .timebar {
-      position: fixed;
-      z-index: 100;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: var(--topbar-height);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 35px;
-      background: #090909;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .time-location,
-    .time-label,
-    .live-label {
-      font-family: "DM Mono", monospace;
-      font-size: 8px;
-      letter-spacing: 1.5px;
-      color: var(--muted);
-    }
-
-    .time-right {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-
-    .live-label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: #b7a995;
-    }
-
-    .live-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #b7a995;
-      display: inline-block;
-    }
-
-    #japan-time {
-      font-family: "DM Mono", monospace;
-      font-size: 11px;
-      letter-spacing: 1px;
-      color: var(--cream);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* LEFT PANEL */
-    .sidebar {
-      position: fixed;
-      top: var(--topbar-height);
-      bottom: 0;
-      left: 0;
-      width: var(--sidebar-width);
-      padding: 39px 27px 25px;
-      background: #0b0b0a;
-      border-right: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      z-index: 50;
-      overflow: hidden;
-      min-width: 0;
-    }
-
-    .brand {
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      overflow: hidden;
-    }
-
-    .brand-name {
-      display: block;
-      max-width: 100%;
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(25px, 2.2vw, 31px);
-      line-height: 1.05;
-      letter-spacing: 1.2px;
-      color: var(--cream);
-      white-space: normal;
-      overflow-wrap: anywhere;
-    }
-
-    .brand-subtitle {
-      margin-top: 10px;
-      font-family: "DM Mono", monospace;
-      font-size: 7px;
-      line-height: 1.8;
-      letter-spacing: 1.6px;
-      color: var(--muted);
-    }
-
-    .sidebar-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 25px;
-      margin-top: 75px;
-    }
-
-    .sidebar-nav a {
-      width: fit-content;
-      max-width: 100%;
-      font-family: "DM Mono", monospace;
-      font-size: 9px;
-      letter-spacing: 1.5px;
-      color: #aaa197;
-      transition: color 0.25s ease;
-    }
-
-    .sidebar-nav a:hover {
-      color: var(--cream);
-    }
-
-    .sidebar-bottom {
-      font-family: "DM Mono", monospace;
-      font-size: 7px;
-      line-height: 2;
-      letter-spacing: 1.2px;
-      color: #716b64;
-    }
-
-    /* MAIN CONTENT */
-    main {
-      margin-left: var(--sidebar-width);
-      padding-top: var(--topbar-height);
-      min-width: 0;
-    }
-
-    .section {
-      min-height: 100vh;
-      padding: 105px 9%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      border-bottom: 1px solid var(--line);
-      scroll-margin-top: 65px;
-    }
-
-    .section-inner {
-      width: 100%;
-      max-width: 850px;
-      margin: 0 auto;
-    }
-
-    .section-kicker {
-      margin-bottom: 28px;
-      font-family: "DM Mono", monospace;
-      font-size: 9px;
-      letter-spacing: 2px;
-      color: var(--muted);
-    }
-
-    /* ABOUT */
-    #about {
-      min-height: calc(100vh - var(--topbar-height));
-    }
-
-    .about-copy {
-      max-width: 670px;
-    }
-
-    /* REDUCED ABOUT TEXT SIZE */
-    .about-copy p {
-      margin-bottom: 20px;
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(16px, 1.25vw, 18px);
-      line-height: 1.8;
-      font-weight: 400;
-      color: var(--cream);
-    }
-
-    .signature {
-      display: inline-block;
-      margin-top: 14px;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 19px;
-      font-style: italic;
-      color: #bcae9d;
-    }
-
-    /* RECTANGULAR CONTENT PANELS */
-    .content-card {
-      width: 100%;
-      padding: 42px 45px;
-      border: 1px solid var(--line);
-      background: linear-gradient(135deg, #141311, #0d0d0c);
-    }
-
-    .card-meta {
-      margin-bottom: 23px;
-      font-family: "DM Mono", monospace;
-      font-size: 8px;
-      letter-spacing: 1.8px;
-      color: var(--muted);
-    }
-
-    .card-title {
-      margin-bottom: 17px;
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(34px, 4vw, 48px);
-      font-weight: 400;
-      line-height: 1.1;
-      color: var(--cream);
-    }
-
-    .card-description {
-      max-width: 600px;
-      font-size: 13px;
-      line-height: 1.9;
-      color: #aaa197;
-    }
-
-    .card-link {
-      display: inline-block;
-      margin-top: 30px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid #a99a88;
-      font-family: "DM Mono", monospace;
-      font-size: 9px;
-      letter-spacing: 1.5px;
-      color: var(--cream);
-      transition: color 0.25s ease, border-color 0.25s ease;
-    }
-
-    .card-link:hover {
-      color: #bcae9d;
-      border-color: transparent;
-    }
-
-    /* LATEST NEWS */
-    #news {
-      min-height: 78vh;
-    }
-
-    /* IMPORTANT INFORMATION */
-    #scam-alert {
-      min-height: 85vh;
-    }
-
-    #scam-alert > .section-inner > .section-kicker {
-      font-size: 7px;
-      letter-spacing: 1.7px;
-      margin-bottom: 16px;
-      color: #77716b;
-    }
-
-    .info-card {
-      padding: 42px 45px;
-      border: 1px solid var(--line);
-      background: linear-gradient(145deg, #151310, #0d0d0c);
-    }
-
-    .info-block + .info-block {
-      margin-top: 40px;
-      padding-top: 35px;
-      border-top: 1px solid var(--line);
-    }
-
-    .info-label {
-      margin-bottom: 17px;
-      font-family: "DM Mono", monospace;
-      font-size: 8px;
-      letter-spacing: 1.7px;
-      color: var(--muted);
-    }
-
-    .info-title {
-      margin-bottom: 15px;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 37px;
-      font-weight: 400;
-      color: var(--cream);
-    }
-
-    .info-description {
-      max-width: 620px;
-      font-size: 12px;
-      line-height: 1.9;
-      color: #aaa197;
-    }
-
-    .info-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 25px;
-      margin-top: 25px;
-    }
-
-    .info-links a {
-      padding-bottom: 6px;
-      border-bottom: 1px solid #8e8173;
-      font-family: "DM Mono", monospace;
-      font-size: 8px;
-      letter-spacing: 1.4px;
-      color: var(--cream);
-    }
-
-    /* FOOTER */
-    footer {
-      margin-left: var(--sidebar-width);
-      padding: 25px 9%;
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      font-family: "DM Mono", monospace;
-      font-size: 7px;
-      letter-spacing: 1.2px;
-      color: #716b64;
-    }
-
-    /* MOBILE */
-    @media (max-width: 760px) {
-      :root {
-        --sidebar-width: 0px;
-        --topbar-height: 42px;
-      }
-
-      .timebar {
-        padding: 0 17px;
-      }
-
-      .time-location,
-      .time-label,
-      .live-label {
-        font-size: 7px;
-        letter-spacing: 1px;
-      }
-
-      .time-right {
-        gap: 8px;
-      }
-
-      #japan-time {
-        font-size: 9px;
-      }
-
-      .sidebar {
-        position: relative;
-        top: auto;
-        bottom: auto;
-        width: 100%;
-        padding: 25px 23px 22px;
-        border-right: none;
-        border-bottom: 1px solid var(--line);
-        overflow: visible;
-      }
-
-      .brand-name {
-        font-size: 29px;
-        overflow-wrap: normal;
-      }
-
-      .sidebar-nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 18px;
-        margin-top: 27px;
-      }
-
-      .sidebar-bottom {
-        display: none;
-      }
-
-      main {
-        margin-left: 0;
-        padding-top: 0;
-      }
-
-      .section {
-        min-height: auto;
-        padding: 85px 24px;
-        scroll-margin-top: 45px;
-      }
-
-      #about {
-        min-height: 75vh;
-      }
-
-      /* SMALLER ABOUT TEXT ON MOBILE TOO */
-      .about-copy p {
-        font-size: 16px;
-        line-height: 1.8;
-      }
-
-      .signature {
-        font-size: 18px;
-      }
-
-      .content-card,
-      .info-card {
-        padding: 30px 25px;
-      }
-
-      .card-title {
-        font-size: 38px;
-      }
-
-      .info-title {
-        font-size: 33px;
-      }
-
-      footer {
-        margin-left: 0;
-        padding: 23px 24px;
-        flex-wrap: wrap;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .time-location {
-        font-size: 6px;
-      }
-
-      .live-label {
-        display: none;
-      }
-
-      .sidebar-nav {
-        gap: 14px;
-      }
-
-      .sidebar-nav a {
-        font-size: 8px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Chrissy Xin — Official Website</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --background: #090909;
+  --cream: #e4d8ca;
+  --muted: #938b82;
+  --line: rgba(228,216,202,0.16);
+  --sidebar-width: 225px;
+  --topbar-height: 46px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
+}
+
+body {
+  background: var(--background);
+  color: var(--cream);
+  font-family: "DM Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* LIVE JAPAN TIME */
+.timebar {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 35px;
+  background: #090909;
+  border-bottom: 1px solid var(--line);
+}
+
+.time-location,
+.time-label,
+.live-label {
+  font-family: "DM Mono", monospace;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.time-right {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.live-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #b7a995;
+}
+
+.live-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b7a995;
+}
+
+#japan-time {
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--cream);
+  font-variant-numeric: tabular-nums;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  top: var(--topbar-height);
+  bottom: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  padding: 39px 27px 25px;
+  background: #0b0b0a;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.brand {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+.brand-name {
+  display: block;
+  max-width: 100%;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(25px, 2.2vw, 31px);
+  line-height: 1.05;
+  letter-spacing: 1.2px;
+  color: var(--cream);
+}
+
+.brand-subtitle {
+  margin-top: 10px;
+  font-family: "DM Mono", monospace;
+  font-size: 7px;
+  line-height: 1.8;
+  letter-spacing: 1.6px;
+  color: var(--muted);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-top: 75px;
+}
+
+.sidebar-nav a {
+  width: fit-content;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #aaa197;
+  transition: color 0.25s ease;
+}
+
+.sidebar-nav a:hover {
+  color: var(--cream);
+}
+
+.sidebar-bottom {
+  font-family: "DM Mono", monospace;
+  font-size: 7px;
+  line-height: 2;
+  letter-spacing: 1.2px;
+  color: #716b64;
+}
+
+/* MAIN CONTENT */
+main {
+  margin-left: var(--sidebar-width);
+  padding-top: var(--topbar-height);
+  min-width: 0;
+}
+
+/* REDUCED SECTION SPACING */
+.section {
+  min-height: auto;
+  padding: 65px 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 65px;
+}
+
+.section-inner {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.section-kicker {
+  margin-bottom: 22px;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* ABOUT */
+#about {
+  padding-top: 85px;
+  padding-bottom: 85px;
+}
+
+.about-copy {
+  max-width: 670px;
+}
+
+.about-copy p {
+  margin-bottom: 17px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.8;
+  font-weight: 400;
+  color: var(--cream);
+}
+
+.signature {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 19px;
+  font-style: italic;
+  color: #bcae9d;
+}
+
+/* NEWS CARD */
+.content-card {
+  width: 100%;
+  padding: 38px 42px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, #141311, #0d0d0c);
+}
+
+.card-meta {
+  margin-bottom: 20px;
+  font-family: "DM Mono", monospace;
+  font-size: 8px;
+  letter-spacing: 1.8px;
+  color: var(--muted);
+}
+
+.card-title {
+  margin-bottom: 15px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--cream);
+}
+
+.card-description {
+  max-width: 600px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #aaa197;
+}
+
+.card-link {
+  display: inline-block;
+  margin-top: 25px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #a99a88;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--cream);
+  transition: color 0.25s ease;
+}
+
+.card-link:hover {
+  color: #bcae9d;
+}
+
+/* IMPORTANT INFORMATION */
+#scam-alert > .section-inner > .section-kicker {
+  font-size: 7px;
+  letter-spacing: 1.7px;
+  margin-bottom: 16px;
+  color: #77716b;
+}
+
+.info-card {
+  padding: 38px 42px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, #151310, #0d0d0c);
+}
+
+.info-block + .info-block {
+  margin-top: 35px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+
+.info-label {
+  margin-bottom: 15px;
+  font-family: "DM Mono", monospace;
+  font-size: 8px;
+  letter-spacing: 1.7px;
+  color: var(--muted);
+}
+
+.info-title {
+  margin-bottom: 14px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 37px;
+  font-weight: 400;
+  color: var(--cream);
+}
+
+.info-description {
+  max-width: 620px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: #aaa197;
+}
+
+.info-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 23px;
+}
+
+.info-links a {
+  padding-bottom: 6px;
+  border-bottom: 1px solid #8e8173;
+  font-family: "DM Mono", monospace;
+  font-size: 8px;
+  letter-spacing: 1.4px;
+  color: var(--cream);
+}
+
+/* FOOTER */
+footer {
+  margin-left: var(--sidebar-width);
+  padding: 22px 9%;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font-family: "DM Mono", monospace;
+  font-size: 7px;
+  letter-spacing: 1.2px;
+  color: #716b64;
+}
+
+/* MOBILE */
+@media (max-width: 760px) {
+  :root {
+    --sidebar-width: 0px;
+    --topbar-height: 42px;
+  }
+
+  .timebar {
+    padding: 0 17px;
+  }
+
+  .time-location,
+  .time-label,
+  .live-label {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .time-right {
+    gap: 8px;
+  }
+
+  #japan-time {
+    font-size: 9px;
+  }
+
+  .sidebar {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    width: 100%;
+    padding: 25px 23px 22px;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    overflow: visible;
+  }
+
+  .brand-name {
+    font-size: 29px;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 27px;
+  }
+
+  .sidebar-bottom {
+    display: none;
+  }
+
+  main {
+    margin-left: 0;
+    padding-top: 0;
+  }
+
+  .section {
+    padding: 45px 24px;
+    scroll-margin-top: 45px;
+  }
+
+  #about {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  .about-copy p {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .signature {
+    font-size: 18px;
+  }
+
+  .content-card,
+  .info-card {
+    padding: 30px 25px;
+  }
+
+  .card-title {
+    font-size: 38px;
+  }
+
+  .info-title {
+    font-size: 33px;
+  }
+
+  footer {
+    margin-left: 0;
+    padding: 23px 24px;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .time-location {
+    font-size: 6px;
+  }
+
+  .live-label {
+    display: none;
+  }
+
+  .sidebar-nav {
+    gap: 14px;
+  }
+
+  .sidebar-nav a {
+    font-size: 8px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- LIVE JAPAN STANDARD TIME -->
-  <div class="timebar">
-    <div class="time-location">TOKYO, JAPAN</div>
-    <div class="time-right">
-      <span class="live-label">
-        <span class="live-dot"></span>
-        LIVE
-      </span>
-      <span id="japan-time">--:--:--</span>
-      <span class="time-label">JST · UTC+09:00</span>
-    </div>
+<!-- LIVE JST CLOCK -->
+<div class="timebar">
+  <div class="time-location">TOKYO, JAPAN</div>
+  <div class="time-right">
+    <span class="live-label">
+      <span class="live-dot"></span>
+      LIVE
+    </span>
+    <span id="japan-time">--:--:--</span>
+    <span class="time-label">JST · UTC+09:00</span>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div>
+    <a href="#about" class="brand">
+      <span class="brand-name">CHRISSY XIN</span>
+      <span class="brand-subtitle">OFFICIAL ARTIST WEBSITE</span>
+    </a>
+
+    <nav class="sidebar-nav">
+      <a href="#about">ABOUT</a>
+      <a href="#news">NEWS</a>
+      <a href="#scam-alert">IMPORTANT INFO</a>
+    </nav>
   </div>
 
-  <!-- LEFT PANEL -->
-  <aside class="sidebar">
-    <div>
-      <a href="#about" class="brand">
-        <span class="brand-name">CHRISSY XIN</span>
-        <span class="brand-subtitle">OFFICIAL ARTIST WEBSITE</span>
-      </a>
+  <div class="sidebar-bottom">
+    INDEPENDENT ARTIST<br>
+    © CHRISSY XIN
+  </div>
+</aside>
 
-      <nav class="sidebar-nav">
-        <a href="#about">ABOUT</a>
-        <a href="#news">NEWS</a>
-        <a href="#scam-alert">IMPORTANT INFO</a>
-      </nav>
-    </div>
+<main>
 
-    <div class="sidebar-bottom">
-      INDEPENDENT ARTIST<br>
-      © CHRISSY XIN
-    </div>
-  </aside>
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="section-inner">
+      <div class="about-copy">
+        <p>
+          Chrissy Xin is an independent artist and producer exploring sound, creativity and personal expression.
+        </p>
 
-  <!-- MAIN PAGE -->
-  <main>
+        <p>
+          Her work brings together musical ideas and creative direction, with each release representing a different part of her artistic journey.
+        </p>
 
-    <!-- ABOUT -->
-    <section class="section" id="about">
-      <div class="section-inner">
-        <div class="about-copy">
-          <p>
-            Chrissy Xin is an independent artist and producer exploring sound, creativity and personal expression.
-          </p>
-
-          <p>
-            Her work brings together musical ideas and creative direction, with each release representing a different part of her artistic journey.
-          </p>
-
-          <span class="signature">Chrissy Xin</span>
-        </div>
+        <span class="signature">Chrissy Xin</span>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- LATEST NEWS -->
-    <section class="section" id="news">
-      <div class="section-inner">
+  <!-- LATEST NEWS -->
+  <section class="section" id="news">
+    <div class="section-inner">
+      <div class="section-kicker">02 — UPDATES</div>
 
-        <div class="section-kicker">02 — UPDATES</div>
+      <div class="content-card">
+        <div class="card-meta">12 DECEMBER 2026</div>
+        <h2 class="card-title">Latest News.</h2>
 
-        <div class="content-card">
-          <div class="card-meta">12 DECEMBER 2026</div>
+        <p class="card-description">
+          Maybe Us — New Release
+        </p>
 
-          <h2 class="card-title">Latest News.</h2>
+        <a
+          class="card-link"
+          href="https://soundcloud.com/chrisxy_xin/maybe_us"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          DISCOVER RELEASE ↗
+        </a>
+      </div>
+    </div>
+  </section>
 
-          <p class="card-description">
-            Maybe Us — New Release
+  <!-- IMPORTANT INFORMATION -->
+  <section class="section" id="scam-alert">
+    <div class="section-inner">
+      <div class="section-kicker">03 — IMPORTANT INFORMATION</div>
+
+      <div class="info-card">
+
+        <div class="info-block">
+          <div class="info-label">OFFICIAL NOTICE</div>
+          <h2 class="info-title">Scam Alert.</h2>
+
+          <p class="info-description">
+            Beware of fake accounts and impersonators. Protect your personal information and only trust official communication channels.
           </p>
 
           <a
             class="card-link"
-            href="https://soundcloud.com/chrisxy_xin/maybe_us"
+            href="https://chrissy-xin.github.io/music/scam-alert.html"
             target="_blank"
             rel="noopener noreferrer"
           >
-            DISCOVER RELEASE ↗
+            READ NOTICE ↗
           </a>
         </div>
 
-      </div>
-    </section>
+        <div class="info-block">
+          <div class="info-label">BUSINESS &amp; PROFESSIONAL ENQUIRIES</div>
+          <h2 class="info-title">Let's Connect.</h2>
 
-    <!-- IMPORTANT INFORMATION -->
-    <section class="section" id="scam-alert">
-      <div class="section-inner">
+          <p class="info-description">
+            For business-related enquiries and professional communication, please use the official links below.
+          </p>
 
-        <div class="section-kicker">03 — IMPORTANT INFORMATION</div>
-
-        <div class="info-card">
-
-          <div class="info-block">
-            <div class="info-label">OFFICIAL NOTICE</div>
-
-            <h2 class="info-title">Scam Alert.</h2>
-
-            <p class="info-description">
-              Beware of fake accounts and impersonators. Protect your personal information and only trust official communication channels.
-            </p>
-
+          <div class="info-links">
             <a
-              class="card-link"
-              href="https://chrissy-xin.github.io/music/scam-alert.html"
+              href="https://www.pinterest.com/chrisxy_xin/"
               target="_blank"
               rel="noopener noreferrer"
             >
-              READ NOTICE ↗
+              PINTEREST ↗
+            </a>
+
+            <a href="mailto:chrisxy.xin@proton.me">
+              WORK E-MAIL ↗
             </a>
           </div>
-
-          <div class="info-block">
-            <div class="info-label">BUSINESS &amp; PROFESSIONAL ENQUIRIES</div>
-
-            <h2 class="info-title">Let's Connect.</h2>
-
-            <p class="info-description">
-              For business-related enquiries and professional communication, please use the official links below.
-            </p>
-
-            <div class="info-links">
-              <a
-                href="https://www.pinterest.com/chrisxy_xin/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                PINTEREST ↗
-              </a>
-
-              <a href="mailto:chrisxy.xin@proton.me">
-                WORK E-MAIL ↗
-              </a>
-            </div>
-          </div>
-
         </div>
+
       </div>
-    </section>
+    </div>
+  </section>
 
-  </main>
+</main>
 
-  <footer>
-    <span>CHRISSY XIN</span>
-    <span>INDEPENDENT ARTIST &amp; PRODUCER</span>
-  </footer>
+<footer>
+  <span>CHRISSY XIN</span>
+  <span>INDEPENDENT ARTIST &amp; PRODUCER</span>
+</footer>
 
-  <!-- LIVE JST CLOCK SCRIPT -->
-  <script>
-    function updateJapanTime() {
-      const timeElement = document.getElementById("japan-time");
+<script>
+function updateJapanTime() {
+  const timeElement = document.getElementById("japan-time");
 
-      const japanTime = new Intl.DateTimeFormat("en-US", {
-        timeZone: "Asia/Tokyo",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: true
-      }).format(new Date());
+  const japanTime = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Tokyo",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true
+  }).format(new Date());
 
-      timeElement.textContent = japanTime;
-    }
+  timeElement.textContent = japanTime;
+}
 
-    updateJapanTime();
-    setInterval(updateJapanTime, 1000);
-  </script>
+updateJapanTime();
+setInterval(updateJapanTime, 1000);
+</script>
 
 </body>
 </html>
