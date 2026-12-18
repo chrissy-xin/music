@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -204,110 +204,13 @@ p {
   line-height: 1.9;
 }
 
-.eyebrow {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 2.5px;
-  color: #999;
-}
-
-/* COVER PAGE */
-
-#home {
-  min-height: 88vh;
-  display: flex;
-  align-items: center;
-  padding-top: 65px;
-  padding-bottom: 55px;
-  background:
-    linear-gradient(110deg, #080808 0%, #101010 55%, #080808 100%);
-}
-
-.hero-content {
-  width: 100%;
-  max-width: 1050px;
-  margin: auto;
-}
-
-.hero-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 17px;
-  border-bottom: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #888;
-}
-
-.hero-title {
-  font-family: var(--body);
-  font-weight: 500;
-  font-style: normal;
-  font-size: clamp(55px, 10vw, 135px);
-  letter-spacing: -.075em;
-  line-height: .88;
-  color: #ededed;
-  margin: 42px 0 27px;
-  white-space: nowrap;
-}
-
-.hero-title span {
-  display: block;
-  font-family: var(--heading);
-  font-style: italic;
-  font-weight: 400;
-  font-size: .72em;
-  letter-spacing: -.035em;
-  color: #999;
-  margin-top: 9px;
-}
-
-.hero-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 25px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-}
-
-.hero-description {
-  max-width: 380px;
-  font-size: 12px;
-  line-height: 1.9;
-  color: #999;
-}
-
-.hero-index {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #777;
-}
-
-.hero-explore {
-  display: inline-block;
-  margin-top: 26px;
-  padding-bottom: 7px;
-  border-bottom: 1px solid #aaa;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #ddd;
-  transition: .25s;
-}
-
-.hero-explore:hover {
-  color: white;
-  border-color: white;
-}
-
 /* ABOUT */
 
 #about {
   background: #0b0b0b;
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
 }
 
 .about-layout {
@@ -355,7 +258,7 @@ p {
 .release-card {
   position: relative;
   margin-top: 28px;
-  padding: 30px;
+  padding: 35px;
   border: 1px solid #777;
   background: linear-gradient(135deg, rgba(255,255,255,.055), transparent 70%);
 }
@@ -364,7 +267,7 @@ p {
   display: flex;
   justify-content: space-between;
   gap: 15px;
-  margin-bottom: 18px;
+  margin-bottom: 25px;
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 2px;
@@ -384,31 +287,24 @@ p {
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
-  margin: 16px 0 23px;
+  margin: 16px 0 30px;
   color: #999;
   font-family: var(--mono);
   font-size: 9px;
   letter-spacing: 1.5px;
 }
 
-.soundcloud-player {
-  display: block;
-  width: 100%;
-  height: 166px;
-  border: 1px solid #777;
-  filter: grayscale(1);
-}
-
 .release-link {
   display: inline-flex;
   align-items: center;
   gap: 15px;
-  margin-top: 22px;
-  padding: 11px 17px;
+  margin-top: 5px;
+  padding: 13px 20px;
   border: 1px solid #999;
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 1.5px;
+  color: #ddd;
   transition: .25s;
 }
 
@@ -494,7 +390,7 @@ p {
 }
 
 .news-card p {
-  margin-bottom: 8px;
+  margin-bottom: 15px;
 }
 
 /* OFFICIAL INFORMATION */
@@ -652,25 +548,9 @@ footer p {
     padding: 65px 7%;
   }
 
-  #home {
+  #about {
     min-height: 85vh;
     padding-top: 85px;
-    padding-bottom: 45px;
-  }
-
-  .hero-title {
-    font-size: clamp(47px, 13vw, 90px);
-    white-space: normal;
-  }
-
-  .hero-top {
-    padding-right: 45px;
-    font-size: 8px;
-  }
-
-  .hero-bottom {
-    align-items: flex-start;
-    flex-direction: column;
   }
 
   .about-layout {
@@ -679,7 +559,7 @@ footer p {
   }
 
   .release-card {
-    padding: 22px 17px;
+    padding: 25px 18px;
   }
 
   .release-top {
@@ -721,7 +601,8 @@ footer p {
 <div class="site-background"></div>
 <div class="top-line"></div>
 
-<button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+<button class="menu-toggle" id="menuToggle"
+aria-label="Open navigation" aria-expanded="false">☰</button>
 
 <aside class="sidebar" id="sidebar">
   <div>
@@ -729,10 +610,10 @@ footer p {
     <div class="sidebar-caption">OFFICIAL ARTIST WEBSITE</div>
 
     <nav class="nav-list">
-      <a href="#about">ABOUT <span>02</span></a>
-      <a href="#music">MUSIC <span>03</span></a>
-      <a href="#news">NEWS <span>04</span></a>
-      <a href="#official">SCAM ALERT <span>05</span></a>
+      <a href="#about">ABOUT <span>01</span></a>
+      <a href="#music">MUSIC <span>02</span></a>
+      <a href="#news">NEWS <span>03</span></a>
+      <a href="#official">SCAM ALERT <span>04</span></a>
     </nav>
   </div>
 
@@ -745,43 +626,10 @@ footer p {
 
 <main>
 
-  <!-- COVER PAGE -->
-  <section id="home">
-    <div class="hero-content">
-
-      <div class="hero-top">
-        <span>CHRISSY XIN — OFFICIAL</span>
-        <span>INDEPENDENT ARTIST</span>
-      </div>
-
-      <h1 class="hero-title">
-        CHRISSY
-        <span>XIN.</span>
-      </h1>
-
-      <div class="hero-bottom">
-        <div>
-          <p class="hero-description">
-            An independent artist and producer exploring sound,
-            creativity and personal expression.
-          </p>
-
-          <a href="#about" class="hero-explore">DISCOVER MORE ↗</a>
-        </div>
-
-        <div class="hero-index">
-          ARTIST / PRODUCER<br>
-          EST. 2026
-        </div>
-      </div>
-
-    </div>
-  </section>
-
   <!-- ABOUT -->
   <section id="about">
     <div class="section-inner">
-      <div class="section-label">02 — THE ARTIST</div>
+      <div class="section-label">01 — THE ARTIST</div>
 
       <div class="about-layout">
         <div>
@@ -811,7 +659,7 @@ footer p {
   <!-- MUSIC -->
   <section id="music">
     <div class="section-inner">
-      <div class="section-label">03 — MUSIC</div>
+      <div class="section-label">02 — MUSIC</div>
       <h2>Latest Release</h2>
 
       <p>
@@ -832,14 +680,6 @@ footer p {
           <span>CHRISSY XIN</span>
         </div>
 
-        <iframe
-          class="soundcloud-player"
-          title="Maybe Us by Chrissy Xin on SoundCloud"
-          scrolling="no"
-          allow="autoplay"
-          src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fchrisxy_xin%2Fmaybe_us&color=%23b9b9b9&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false">
-        </iframe>
-
         <a
           class="release-link"
           href="https://soundcloud.com/chrisxy_xin/maybe_us"
@@ -854,7 +694,7 @@ footer p {
   <!-- DISCOVER MORE -->
   <section id="discover">
     <div class="section-inner">
-      <div class="section-label">04 — EXPLORE</div>
+      <div class="section-label">03 — EXPLORE</div>
       <h2>Discover More</h2>
 
       <p>
@@ -897,7 +737,7 @@ footer p {
   <!-- NEWS -->
   <section id="news">
     <div class="section-inner">
-      <div class="section-label">05 — UPDATES</div>
+      <div class="section-label">04 — UPDATES</div>
 
       <h2>Latest News</h2>
 
@@ -927,7 +767,7 @@ footer p {
   <!-- OFFICIAL INFORMATION -->
   <section id="official">
     <div class="section-inner">
-      <div class="section-label">06 — IMPORTANT INFORMATION</div>
+      <div class="section-label">05 — IMPORTANT INFORMATION</div>
 
       <div class="official-panel">
 
@@ -1032,3 +872,4 @@ sections.forEach(section => observer.observe(section));
 
 </body>
 </html>
+```
