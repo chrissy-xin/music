@@ -181,20 +181,24 @@
       min-width: 0;
     }
 
+    /* REDUCED SPACE + LEFT ALIGNMENT */
     .section {
       min-height: auto;
-      padding: 65px 9%;
+      padding: 32px 9%;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
+      align-items: flex-start;
       border-bottom: 1px solid var(--line);
       scroll-margin-top: 65px;
+      text-align: left;
     }
 
     .section-inner {
       width: 100%;
       max-width: 850px;
-      margin: 0 auto;
+      margin: 0;
+      text-align: left;
     }
 
     .section-kicker {
@@ -212,12 +216,13 @@
 
     .about-copy {
       max-width: 670px;
+      text-align: left;
     }
 
     .about-copy p {
       margin-bottom: 20px;
       font-family: "Cormorant Garamond", serif;
-      font-size: clamp(16px, 1.25vw, 18px);
+      font-size: clamp(21px, 2.3vw, 29px);
       line-height: 1.45;
       font-weight: 400;
       color: var(--cream);
@@ -238,6 +243,7 @@
       padding: 42px 45px;
       border: 1px solid var(--line);
       background: linear-gradient(135deg, #141311, #0d0d0c);
+      text-align: left;
     }
 
     .card-meta {
@@ -302,6 +308,7 @@
       padding: 42px 45px;
       border: 1px solid var(--line);
       background: linear-gradient(145deg, #151310, #0d0d0c);
+      text-align: left;
     }
 
     .info-block + .info-block {
@@ -352,14 +359,16 @@
     /* FOOTER */
     footer {
       margin-left: var(--sidebar-width);
-      padding: 25px 9%;
+      padding: 20px 9%;
       display: flex;
-      justify-content: space-between;
-      gap: 15px;
+      justify-content: flex-start;
+      gap: 25px;
+      border-top: 1px solid var(--line);
       font-family: "DM Mono", monospace;
       font-size: 7px;
       letter-spacing: 1.2px;
       color: #716b64;
+      text-align: left;
     }
 
     /* MOBILE */
@@ -422,8 +431,9 @@
 
       .section {
         min-height: auto;
-        padding: 45px 24px;
+        padding: 30px 24px;
         scroll-margin-top: 45px;
+        align-items: flex-start;
       }
 
       #about {
@@ -431,7 +441,7 @@
       }
 
       .about-copy p {
-        font-size: 16px;
+        font-size: 24px;
       }
 
       .signature {
@@ -455,6 +465,7 @@
         margin-left: 0;
         padding: 23px 24px;
         flex-wrap: wrap;
+        justify-content: flex-start;
       }
     }
 
@@ -532,7 +543,6 @@
           </p>
 
           <span class="signature">Chrissy Xin</span>
-
         </div>
       </div>
     </section>
@@ -614,7 +624,6 @@
               </a>
             </div>
           </div>
-
         </div>
       </div>
     </section>
