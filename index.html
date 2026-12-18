@@ -37,7 +37,6 @@ body{
 }
 
 a{color:inherit;text-decoration:none}
-button{font:inherit}
 
 ::selection{background:#c5c5c5;color:#080808}
 
@@ -47,7 +46,13 @@ button{font:inherit}
   pointer-events:none;
   z-index:0;
   opacity:.75;
-  background:repeating-linear-gradient(135deg,transparent 0,transparent 75px,rgba(190,190,190,.055) 76px,transparent 78px);
+  background:repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent 75px,
+    rgba(190,190,190,.055) 76px,
+    transparent 78px
+  );
 }
 
 .site-background::after{
@@ -86,7 +91,6 @@ button{font:inherit}
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  transition:transform .35s ease;
 }
 
 .sidebar-brand{
@@ -124,7 +128,10 @@ button{font:inherit}
   transition:.25s ease;
 }
 
-.nav-list a span{color:#777;font-size:9px}
+.nav-list a span{
+  color:#777;
+  font-size:9px;
+}
 
 .nav-list a:hover,
 .nav-list a.active{
@@ -161,7 +168,6 @@ main{
   width:calc(100% - 245px);
   position:relative;
   z-index:1;
-  margin:0;
 }
 
 section{
@@ -233,77 +239,22 @@ p{
   line-height:2;
 }
 
-/* HOME */
-
-#home{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  background:
-    radial-gradient(ellipse at 70% 45%,rgba(180,180,180,.16),transparent 42%),
-    radial-gradient(ellipse at 15% 85%,rgba(120,120,120,.11),transparent 40%),
-    linear-gradient(125deg,#080808 0%,#111 48%,#090909 100%);
-}
-
-.hero-content{width:100%;max-width:1050px}
-
-.hero-index{
-  display:flex;
-  align-items:center;
-  gap:15px;
-  color:#aaa;
-  font-family:var(--mono-font);
-  font-size:10px;
-  letter-spacing:4px;
-  margin-bottom:35px;
-}
-
-.hero-index::before{
-  content:"";
-  width:35px;
-  height:1px;
-  background:#aaa;
-}
-
-.hero-title{
-  font-size:clamp(72px,11vw,145px);
-  letter-spacing:-3px;
-  line-height:.9;
-  max-width:850px;
-}
-
-.hero-title span{display:block;color:#999}
-
-.hero-bottom{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:25px;
-  margin-top:65px;
-  max-width:700px;
-  padding-top:22px;
-  border-top:1px solid rgba(200,200,200,.55);
-}
-
-.hero-bottom p{max-width:360px;font-size:12px}
-
-.hero-scroll{
-  font-family:var(--mono-font);
-  font-size:9px;
-  letter-spacing:2px;
-  color:#bbb;
-  white-space:nowrap;
-}
-
 /* ABOUT */
 
 #about{
+  min-height:85vh;
   background:
     radial-gradient(ellipse at 90% 25%,rgba(190,190,190,.12),transparent 36%),
-    repeating-linear-gradient(125deg,#0b0b0b 0,#0b0b0b 95px,#111 96px,#0b0b0b 98px);
+    repeating-linear-gradient(
+      125deg,
+      #0b0b0b 0,
+      #0b0b0b 95px,
+      #111 96px,
+      #0b0b0b 98px
+    );
 }
 
-/* THE ONLY SECTION WITH DECORATIVE DIAMONDS */
+/* DECORATIVE DIAMONDS — ABOUT ONLY */
 
 #about::before{
   content:"";
@@ -364,6 +315,7 @@ p{
 }
 
 .about-copy{padding-top:15px}
+
 .about-copy p+p{margin-top:22px}
 
 .about-line{
@@ -394,7 +346,12 @@ p{
   margin-top:50px;
   padding:42px;
   border:1px solid #aaa;
-  background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.012) 55%,rgba(255,255,255,.05));
+  background:linear-gradient(
+    135deg,
+    rgba(255,255,255,.075),
+    rgba(255,255,255,.012) 55%,
+    rgba(255,255,255,.05)
+  );
 }
 
 .release-card::before{
@@ -453,7 +410,13 @@ p{
 #discover{
   min-height:auto;
   background:
-    repeating-linear-gradient(0deg,#0b0b0b 0,#0b0b0b 75px,#141414 76px,#0b0b0b 78px),
+    repeating-linear-gradient(
+      0deg,
+      #0b0b0b 0,
+      #0b0b0b 75px,
+      #141414 76px,
+      #0b0b0b 78px
+    ),
     linear-gradient(135deg,#090909,#141414);
 }
 
@@ -492,7 +455,10 @@ p{
 
 .discover-item p{font-size:12px}
 
-.discover-arrow{color:#bbb;font-size:22px}
+.discover-arrow{
+  color:#bbb;
+  font-size:22px;
+}
 
 /* SCAM ALERT & CONTACT */
 
@@ -511,7 +477,10 @@ p{
   background:linear-gradient(135deg,rgba(255,255,255,.055),transparent);
 }
 
-.official-block{position:relative;z-index:2}
+.official-block{
+  position:relative;
+  z-index:2;
+}
 
 .official-number{
   color:#999;
@@ -603,10 +572,25 @@ footer p{
 /* RESPONSIVE */
 
 @media(max-width:1000px){
-  .sidebar{width:210px;padding:40px 24px}
-  main{width:calc(100% - 210px)}
-  footer{width:calc(100% - 210px);margin-right:210px}
-  section{padding-top:100px;padding-bottom:100px}
+  .sidebar{
+    width:210px;
+    padding:40px 24px;
+  }
+
+  main{
+    width:calc(100% - 210px);
+  }
+
+  footer{
+    width:calc(100% - 210px);
+    margin-right:210px;
+  }
+
+  section{
+    padding-top:100px;
+    padding-bottom:100px;
+  }
+
   .release-card{padding:32px}
 }
 
@@ -616,25 +600,18 @@ footer p{
     max-width:85vw;
     transform:translateX(100%);
     padding:85px 30px 40px;
+    transition:transform .35s ease;
   }
 
   .sidebar.open{transform:translateX(0)}
+
   .menu-toggle{display:block}
+
   main{width:100%}
 
   section{
     min-height:auto;
     padding:100px 7%;
-  }
-
-  #home{min-height:100vh}
-
-  .hero-title{font-size:clamp(65px,17vw,110px)}
-
-  .hero-bottom{
-    align-items:flex-start;
-    flex-direction:column;
-    margin-top:45px;
   }
 
   .about-layout{
@@ -643,7 +620,11 @@ footer p{
   }
 
   .release-card{padding:28px 22px}
-  .release-top{font-size:13px;letter-spacing:2px}
+
+  .release-top{
+    font-size:13px;
+    letter-spacing:2px;
+  }
 
   .official-panel{padding:28px 22px}
 
@@ -687,21 +668,25 @@ footer p{
 <div class="site-background"></div>
 <div class="top-line"></div>
 
-<button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+<button
+  class="menu-toggle"
+  id="menuToggle"
+  aria-label="Open navigation"
+  aria-expanded="false">
   ☰
 </button>
 
 <aside class="sidebar" id="sidebar">
+
   <div>
     <div class="sidebar-brand">CHRISSY XIN</div>
     <div class="sidebar-caption">OFFICIAL ARTIST WEBSITE</div>
 
     <nav class="nav-list">
-      <a href="#home" class="active">HOME <span>01</span></a>
-      <a href="#about">ABOUT <span>02</span></a>
-      <a href="#music">MUSIC <span>03</span></a>
-      <a href="#discover">DISCOVER <span>04</span></a>
-      <a href="#official">SCAM ALERT <span>05</span></a>
+      <a href="#about" class="active">ABOUT <span>01</span></a>
+      <a href="#music">MUSIC <span>02</span></a>
+      <a href="#discover">DISCOVER <span>03</span></a>
+      <a href="#official">SCAM ALERT <span>04</span></a>
     </nav>
   </div>
 
@@ -710,40 +695,27 @@ footer p{
     OFFICIAL WEBSITE<br>
     © 2026 CHRISSY XIN
   </div>
+
 </aside>
 
 <main>
 
-  <section id="home">
-    <div class="section-inner hero-content">
-      <div class="hero-index">INDEPENDENT ARTIST & PRODUCER</div>
-
-      <h1 class="hero-title">
-        CHRISSY
-        <span>XIN.</span>
-      </h1>
-
-      <div class="hero-bottom">
-        <p>
-          Official website of Chrissy Xin. Explore music, releases,
-          updates and official information.
-        </p>
-        <a href="#music" class="hero-scroll">EXPLORE MUSIC ↓</a>
-      </div>
-    </div>
-  </section>
+  <!-- ABOUT -->
 
   <section id="about">
     <div class="section-inner">
-      <div class="section-label">02 — THE ARTIST</div>
+
+      <div class="section-label">01 — THE ARTIST</div>
 
       <div class="about-layout">
+
         <div>
           <h2>About<br>Chrissy Xin</h2>
           <div class="about-number">ARTIST / PRODUCER</div>
         </div>
 
         <div class="about-copy">
+
           <p>
             Chrissy Xin is an independent artist and producer exploring
             sound, creativity and personal expression.
@@ -756,15 +728,21 @@ footer p{
           </p>
 
           <div class="about-line"></div>
+
           <div class="about-signature">Chrissy Xin</div>
+
         </div>
       </div>
     </div>
   </section>
 
+  <!-- MUSIC -->
+
   <section id="music">
     <div class="section-inner">
-      <div class="section-label">03 — MUSIC</div>
+
+      <div class="section-label">02 — MUSIC</div>
+
       <h2>Latest Release</h2>
 
       <p>
@@ -772,6 +750,7 @@ footer p{
       </p>
 
       <div class="release-card">
+
         <div class="release-top">
           <span>FEATURED RELEASE</span>
           <span>OUT NOW</span>
@@ -790,13 +769,18 @@ footer p{
           rel="noopener noreferrer">
           DISCOVER RELEASE ↗
         </a>
+
       </div>
     </div>
   </section>
 
+  <!-- DISCOVER MORE -->
+
   <section id="discover">
     <div class="section-inner">
-      <div class="section-label">04 — EXPLORE</div>
+
+      <div class="section-label">03 — EXPLORE</div>
+
       <h2>Discover More</h2>
 
       <p>
@@ -804,42 +788,55 @@ footer p{
       </p>
 
       <div class="discover-list">
+
         <a href="#about" class="discover-item">
           <span class="discover-index">01</span>
+
           <div>
             <h3>About</h3>
             <p>Get to know the artist and her creative direction.</p>
           </div>
+
           <span class="discover-arrow">↗</span>
         </a>
 
         <a href="#music" class="discover-item">
           <span class="discover-index">02</span>
+
           <div>
             <h3>Music</h3>
             <p>Explore releases and listen to the latest music.</p>
           </div>
+
           <span class="discover-arrow">↗</span>
         </a>
 
         <a href="#official" class="discover-item">
           <span class="discover-index">03</span>
+
           <div>
             <h3>Scam Alert</h3>
             <p>Find official information and communication channels.</p>
           </div>
+
           <span class="discover-arrow">↗</span>
         </a>
+
       </div>
     </div>
   </section>
 
+  <!-- SCAM ALERT -->
+
   <section id="official">
     <div class="section-inner">
-      <div class="section-label">05 — IMPORTANT INFORMATION</div>
+
+      <div class="section-label">04 — IMPORTANT INFORMATION</div>
 
       <div class="official-panel">
+
         <div class="official-block">
+
           <div class="official-number">OFFICIAL NOTICE</div>
 
           <h3 class="official-heading">SCAM ALERT.</h3>
@@ -853,12 +850,16 @@ footer p{
           <a class="notice-link" href="scam-alert.html">
             READ NOTICE ↗
           </a>
+
         </div>
 
         <div class="official-divider"></div>
 
         <div class="official-block">
-          <div class="official-number">BUSINESS & PROFESSIONAL ENQUIRIES</div>
+
+          <div class="official-number">
+            BUSINESS & PROFESSIONAL ENQUIRIES
+          </div>
 
           <h3 class="official-heading">Let's Connect.</h3>
 
@@ -868,6 +869,7 @@ footer p{
           </p>
 
           <div class="connect-links">
+
             <a
               href="https://www.pinterest.com/chrisxy_xin/"
               target="_blank"
@@ -878,8 +880,10 @@ footer p{
             <a href="mailto:chrisxy.xin@proton.me">
               WORK E-MAIL ↗
             </a>
+
           </div>
         </div>
+
       </div>
     </div>
   </section>
@@ -887,9 +891,13 @@ footer p{
 </main>
 
 <footer>
+
   <div class="footer-name">Chrissy Xin</div>
+
   <p>© 2026 CHRISSY XIN. ALL RIGHTS RESERVED.</p>
+
   <p>OFFICIAL ARTIST WEBSITE</p>
+
 </footer>
 
 <script>
@@ -912,6 +920,7 @@ menuToggle.addEventListener("click", () => {
 navLinks.forEach(link => {
   link.addEventListener("click", () => {
     sidebar.classList.remove("open");
+
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", "Open navigation");
     menuToggle.textContent = "☰";
