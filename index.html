@@ -112,7 +112,7 @@ main {
   width: calc(100% - 225px);
 }
 
-/* FIXED JAPAN CLOCK */
+/* FIXED JAPAN CLOCK AND DATE */
 
 .clock-bar {
   position: fixed;
@@ -124,11 +124,20 @@ main {
   overflow: hidden;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  padding: 0 9%;
+  justify-content: space-between;
+  padding: 0;
   border-bottom: 1px solid var(--line);
   background: #080808;
   z-index: 100;
+}
+
+.clock-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #e6ecf5;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .clock-track {
@@ -503,9 +512,9 @@ footer {
 
     <nav class="nav">
       <a href="#about">ABOUT</a>
-      <a href="#music">MUSIC</a>
       <a href="#news">NEWS</a>
       <a href="#scam-alert">IMPORTANT INFO</a>
+      <a href="#contact">CONTACT</a>
     </nav>
   </div>
 
@@ -517,15 +526,19 @@ footer {
 
 <main>
 
-  <!-- FIXED JAPAN STANDARD TIME -->
+  <!-- FIXED JAPAN STANDARD TIME AND DATE -->
 
   <div class="clock-bar">
+
+    <span class="clock-date" id="jst-date">--</span>
+
     <div class="clock-track">
       <div class="clock-content">
         <span>JAPAN · JST</span>
         <span class="clock-time" id="jst-clock">--:--:--</span>
       </div>
     </div>
+
   </div>
 
   <!-- ABOUT -->
@@ -602,7 +615,7 @@ footer {
 
       <div class="info-divider"></div>
 
-      <div class="info-block">
+      <div class="info-block" id="contact">
 
         <div class="info-label">BUSINESS &amp; PROFESSIONAL ENQUIRIES</div>
 
@@ -634,8 +647,6 @@ footer {
       <div class="virtual-world">
 
         <div class="section-kicker">06 — VIRTUAL WORLD</div>
-
-        <h2 class="section-heading">Virtual World.</h2>
 
         <div class="virtual-world-links">
 
@@ -671,13 +682,50 @@ footer {
 
 <script>
 function updateJST() {
+  const now = new Date();
+
   const time = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Tokyo',
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
     hour12: false
-  }).format(new Date());
+  }).format(now);
+
+  const dateParts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Tokyo',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  }).formatToParts(now);
+
+  const day = Number(
+    dateParts.find(part => part.type === 'day').value
+  );
+
+  const month = dateParts.find(
+    part => part.type === 'month'
+  ).value;
+
+  const year = dateParts.find(
+    part => part.type === 'year'
+  ).value;
+
+  function getOrdinalSuffix(day) {
+    if (day >= 11 && day <= 13) {
+      return 'th';
+    }
+
+    switch (day % 10) {
+      case 1: return 'st';
+      case 2: return 'nd';
+      case 3: return 'rd';
+      default: return 'th';
+    }
+  }
+
+  document.getElementById('jst-date').textContent =
+    `${day}${getOrdinalSuffix(day)} ${month} ${year}`;
 
   document.getElementById('jst-clock').textContent = time;
 }
