@@ -311,6 +311,7 @@ section {
 .contact-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 28px;
   margin-top: 25px;
 }
@@ -328,6 +329,41 @@ section {
 
 .contact-links a:hover {
   color: #e6ecf5;
+  border-color: #e6ecf5;
+}
+
+/* VIRTUAL WORLD */
+
+.virtual-world {
+  max-width: 690px;
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+
+.virtual-world-links {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 28px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.virtual-world-links a {
+  display: inline-block;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #655b52;
+  color: #e6ecf5;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  text-decoration: none;
+  transition: opacity .3s ease, border-color .3s ease;
+}
+
+.virtual-world-links a:hover {
+  opacity: .65;
   border-color: #e6ecf5;
 }
 
@@ -592,6 +628,35 @@ footer {
         </div>
 
       </div>
+
+      <!-- VIRTUAL WORLD -->
+
+      <div class="virtual-world">
+
+        <div class="section-kicker">06 — VIRTUAL WORLD</div>
+
+        <h2 class="section-heading">Virtual World.</h2>
+
+        <div class="virtual-world-links">
+
+          <a
+            href="https://www.roblox.com/users/11817089778/profile"
+            target="_blank"
+            rel="noopener noreferrer">
+            ROBLOX ↗
+          </a>
+
+          <a
+            href="https://discord.com/users/1553728299916857368"
+            target="_blank"
+            rel="noopener noreferrer">
+            DISCORD ↗
+          </a>
+
+        </div>
+
+      </div>
+
     </div>
   </section>
 
